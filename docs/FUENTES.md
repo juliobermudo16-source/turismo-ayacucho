@@ -7,15 +7,15 @@ Todo el contenido real de atractivos proviene de las fuentes listadas. Si un dat
 | Atractivo | Coordenadas | Descripción e historia | Foto (licencia) |
 |---|---|---|---|
 | Plaza Mayor de Huamanga | 13°09′39″S 74°13′30″W (geoetiqueta de la foto en Commons) | Wikipedia (es), artículo *Huamanga*: portales de inicios del siglo XVIII; Plaza Mayor Santa Ana → Plaza Jerusalén | Eduardo Zambrano, *Plaza Mayor de Huamanga (25646832758).jpg*, CC BY-SA 2.0 |
-| Complejo Arqueológico de Vilcashuamán | Localidad de Vilcashuamán, Wikipedia (es) `13°39′11″S 73°57′14″O` · **Pendiente:** confirmar la ubicación exacta de las ruinas | Wikipedia (es), artículo *Vilcashuamán*: Templo del Sol, ushnu, "Asiento del Inca", cronistas (≈40 000 habitantes) | Rodtru, *Vilcashuaman main plaza at a sunny day.jpg*, CC BY-SA 4.0 |
+| Complejo Arqueológico de Vilcashuamán | Localidad de Vilcashuamán, Wikipedia (es) `13°39′11″S 73°57′14″O`. Una búsqueda confirma que las ruinas están en el casco urbano (Plaza Trapezoidal), así que la coordenada corresponde al sitio. | Wikipedia (es), artículo *Vilcashuamán*: Templo del Sol, ushnu, "Asiento del Inca", cronistas (≈40 000 habitantes) | Rodtru, *Vilcashuaman main plaza at a sunny day.jpg*, CC BY-SA 4.0 |
 | Santuario Histórico Pampa de Ayacucho | Centro del santuario, Wikipedia (en) `13°02′34″S 74°07′51″O` · Decreto Supremo N.º 119-80-AA (1980), Batalla del 9 de diciembre de 1824, obelisco de 44 m, 3396 m s. n. m., 15 km al NE de Ayacucho (Wikipedia en y SINIA) | Ídem | Eder (WSWE), *Panoramica de la pampa de la Quinua.jpg* (360°), CC BY-SA 4.0 |
+| Catedral Basílica de Santa María | Categoría *Ayacucho Cathedral* de Wikimedia Commons: `13°09′38.16″S 74°13′28.92″W`. Ubicada en la Plaza de Armas. Construcción iniciada en 1632 por el obispo Francisco Verdugo y consagrada en 1672 por Cristóbal de Castilla y Zamora (Wikipedia es). Patrimonio Histórico Cultural desde 1972 (búsqueda, Mapcarta). | Ídem | Johnattan Rupire (Txolo), *Catedral de Huamanga.jpg*, CC BY-SA 4.0 |
+| Complejo Arqueológico Wari | Coordenadas `13°03′41″S 74°11′39″O` indicadas por el titular del proyecto (fuente de búsqueda: pendiente de anotar). Coinciden con "≈11 km al NE de Ayacucho" (Wikipedia en). | Wikipedia (es), artículo *Wari (cultura)*: fechas y ubicación del complejo | Rodrigo Alomía Díaz (Rodrigoalomia), *Complejo Arqueológico Wari.jpg* (Vegachayoq Moqo), CC BY-SA 4.0 |
 
 ## Atractivos en borrador (pendientes de verificación)
 
 | Atractivo | Motivo |
 |---|---|
-| Complejo Arqueológico Wari | Tiene foto (Rodrigo Alomía Díaz, *Complejo Arqueológico Wari.jpg*, CC BY-SA 4.0), pero no hay coordenadas verificadas. Wikipedia (en) da una distancia de ≈11 km al NE de Ayacucho, sin coordenadas. |
-| Catedral de Ayacucho | Sin foto con licencia confirmada ni coordenadas verificadas. Wikipedia indica que está en la Plaza de Armas y que se construyó entre 1632 y 1672. |
 | Barrio de Santa Ana | Sin foto ni coordenadas verificadas. Wikipedia (es) lo describe como antiguo centro (Plaza Mayor Santa Ana) y lo asocia con la filigrana. |
 
 ## Datos de demostración (no reales)
