@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { HeroSlideshow } from '@/components/HeroSlideshow'
 import { PlaceCard } from '@/components/PlaceCard'
 import { EVENT_CATEGORIES } from '@/lib/domain'
 import { formatDateRange, listAttractions, listEvents } from '@/lib/public-data'
@@ -7,11 +8,17 @@ export const revalidate = 300
 
 export default async function HomePage() {
   const [attractions, events] = await Promise.all([listAttractions({ sort: 'recientes' }), listEvents({ upcomingOnly: true })])
+  const slides = attractions
+    .filter((a) => a.cover_image_url)
+    .slice(0, 5)
+    .map((a) => ({ src: a.cover_image_url!, alt: `Fotografía de ${a.name}` }))
 
   return (
     <>
-      <section className="bg-gradient-to-br from-brand-600 via-brand-500 to-amber-500 text-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
+      <div className="andean-stripe" aria-hidden />
+      <section className="relative overflow-hidden bg-stone-950 text-white">
+        {slides.length > 0 && <HeroSlideshow slides={slides} />}
+        <div className="relative mx-auto max-w-6xl px-4 py-20 sm:py-32">
           <p className="text-sm font-semibold uppercase tracking-widest text-white/80">Ayacucho · Perú</p>
           <h1 className="mt-2 max-w-2xl text-4xl font-bold leading-tight sm:text-5xl">Historia viva, arte popular y paisajes andinos</h1>
           <p className="mt-4 max-w-xl text-lg text-white/90">
@@ -22,6 +29,7 @@ export default async function HomePage() {
             <Link href="/mapa" className="btn border border-white/70 text-white hover:bg-white/10">Ver mapa</Link>
             <Link href="/planificador" className="btn border border-white/70 text-white hover:bg-white/10">Planificar viaje</Link>
           </div>
+          <p className="mt-10 text-xs text-white/70">Fotos de Wikimedia Commons con licencia Creative Commons; crédito en cada atractivo.</p>
         </div>
       </section>
 
