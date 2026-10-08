@@ -12,7 +12,36 @@
   --color-muted: #57534e;
   --color-line: #e7e5e4;
   --color-paper: #fafaf9;
+  --color-inca-rojo: #b91c1c;
+  --color-inca-oro: #eab308;
+  --color-cielo: #1d4ed8;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Franja de colores andinos */
+.andean-stripe {
+  height: 6px;
+  background: linear-gradient(90deg, var(--color-inca-rojo) 0 25%, var(--color-inca-oro) 25% 50%, var(--color-andes-600) 50% 75%, var(--color-cielo) 75% 100%);
+}
+
+/* Carrusel de fotos del hero: cada diapositiva dura 5 s y se desvanece */
+.hero-slide {
+  opacity: 0;
+  animation-name: heroFade;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes heroFade {
+  0% { opacity: 0; transform: scale(1.08); }
+  2% { opacity: 1; }
+  18% { opacity: 1; transform: scale(1); }
+  20%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { animation: none; }
+  .hero-slide:first-child { opacity: 1; }
 }
 
 body {
