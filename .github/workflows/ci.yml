@@ -23,7 +23,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      # npm install (no npm ci): un lockfile generado en Windows omite dependencias anidadas de
+      # paquetes opcionales wasm (@emnapi/*) y `npm ci` en Linux lo rechaza (bug conocido de npm).
+      - run: npm install --no-audit --no-fund
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
