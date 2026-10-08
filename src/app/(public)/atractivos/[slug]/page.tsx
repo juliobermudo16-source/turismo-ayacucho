@@ -75,6 +75,7 @@ export default async function AttractionPage({ params }: PageProps<'/atractivos/
           <Image src={a.cover_image_url} alt={a.name} fill priority sizes="(max-width: 896px) 100vw, 896px" className="object-cover" />
         </div>
       )}
+      {a.cover_credit && <p className="mt-1 text-xs text-muted">{a.cover_credit}</p>}
 
       {a.summary && <p className="mt-6 text-lg">{a.summary}</p>}
       {a.description && <p className="mt-4 whitespace-pre-line">{a.description}</p>}

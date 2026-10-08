@@ -10,7 +10,7 @@ export type Database = {
       attractions: {
         Row: {
           accessibility: string | null; address: string | null; category_id: number; conservation: string | null
-          contact: string | null; cover_image_url: string | null; created_at: string; created_by: string | null
+          contact: string | null; cover_credit: string | null; cover_image_url: string | null; created_at: string; created_by: string | null
           deleted_at: string | null; description: string | null; difficulty: string | null; district: string | null
           history: string | null; how_to_get_there: string | null; id: string; latitude: number; location: unknown
           longitude: number; name: string; prices: string | null; published_at: string | null; schedule: string | null
