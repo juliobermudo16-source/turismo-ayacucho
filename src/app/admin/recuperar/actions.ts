@@ -15,7 +15,7 @@ export async function requestPasswordReset(_prev: ResetState, formData: FormData
     const site = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
     const supabase = await createClient()
     await supabase.auth.resetPasswordForEmail(parsed.data, {
-      redirectTo: `${site}/auth/confirm?next=/admin/nueva-contrasena`,
+      redirectTo: `${site}/auth/callback`,
     })
   }
   return { sent: true }
