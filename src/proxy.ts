@@ -31,7 +31,8 @@ export async function proxy(request: NextRequest) {
   const isLoggedIn = Boolean(data?.claims?.sub)
   const { pathname } = request.nextUrl
 
-  if (pathname.startsWith('/admin') && pathname !== '/admin/login' && !isLoggedIn) {
+  const publicAdminPages = ['/admin/login', '/admin/recuperar']
+  if (pathname.startsWith('/admin') && !publicAdminPages.includes(pathname) && pathname !== '/admin/nueva-contrasena' && !isLoggedIn) {
     const url = request.nextUrl.clone()
     url.pathname = '/admin/login'
     url.searchParams.set('next', pathname)

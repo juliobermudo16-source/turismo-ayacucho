@@ -14,6 +14,9 @@ export default async function LoginPage({ searchParams }: PageProps<'/admin/logi
         <h1 className="mt-4 text-2xl font-bold">Acceso administrativo</h1>
         <p className="mt-1 text-sm text-muted">Solo personal autorizado de la Dirección de Turismo.</p>
         <LoginForm next={next} />
+        <p className="mt-4 text-center text-sm">
+          <Link href="/admin/recuperar" className="font-medium text-brand-600 underline underline-offset-4">¿Olvidaste tu contraseña?</Link>
+        </p>
       </div>
     </main>
   )
