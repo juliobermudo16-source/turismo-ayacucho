@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { JsonLd } from '@/components/JsonLd'
+import { MapLinks } from '@/components/MapLinks'
 import Map from '@/components/map/Map'
 import { createPublicClient } from '@/lib/supabase/server'
 import { getAttraction } from '@/lib/public-data'
@@ -99,6 +100,7 @@ export default async function AttractionPage({ params }: PageProps<'/atractivos/
       <div className="mt-3">
         <Map points={[{ id: a.id, lat: a.latitude, lng: a.longitude, title: a.name, layer: 'ATRACTIVO' }]} height={320} />
       </div>
+      <MapLinks lat={a.latitude} lng={a.longitude} />
       <p className="mt-2 text-sm text-muted">
         Coordenadas: {a.latitude.toFixed(5)}, {a.longitude.toFixed(5)} ·{' '}
         <Link href={`/mapa?lat=${a.latitude}&lng=${a.longitude}`} className="underline">¿Qué hay cerca?</Link>

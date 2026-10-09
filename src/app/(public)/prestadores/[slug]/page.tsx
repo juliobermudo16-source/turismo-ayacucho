@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { JsonLd } from '@/components/JsonLd'
 import Map from '@/components/map/Map'
+import { MapLinks } from '@/components/MapLinks'
 import { PROVIDER_TYPES } from '@/lib/domain'
 import { createPublicClient } from '@/lib/supabase/server'
 import { getProvider, providerLayer } from '@/lib/public-data'
@@ -66,6 +67,7 @@ export default async function ProviderPage({ params }: PageProps<'/prestadores/[
       {p.latitude != null && p.longitude != null && (
         <div className="mt-8">
           <Map height={320} points={[{ id: p.id, lat: p.latitude, lng: p.longitude, title: p.trade_name, layer: providerLayer(p.type) }]} />
+          <MapLinks lat={p.latitude} lng={p.longitude} />
         </div>
       )}
     </article>
