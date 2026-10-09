@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import { getCurrentUser, can } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
-import { MONTHS } from '@/lib/domain'
+import { AEROPUERTO_2026, MESES_2026, RECURSOS_2026, totalAnual, totalMensual } from '@/lib/estadisticas-2026'
+
+const COLORES = ['bg-brand-500', 'bg-andes-600', 'bg-inca-oro']
 
 type CountFilter = { status?: string | string[]; types?: string[]; fromDate?: string }
 
@@ -20,9 +22,7 @@ async function count(table: 'attractions' | 'providers' | 'events', f: CountFilt
 export default async function DashboardPage({ searchParams }: PageProps<'/admin'>) {
   const user = (await getCurrentUser())!
   const sp = await searchParams
-  const supabase = await createClient()
-
-  const [attractions, published, providers, active, pending, lodging, food, agencies, guides, events, upcoming, statsRes] = await Promise.all([
+  const [attractions, published, providers, active, pending, lodging, food, agencies, guides, events, upcoming] = await Promise.all([
     can(user, 'attractions.view') ? count('attractions') : null,
     count('attractions', { status: 'PUBLICADO' }),
     can(user, 'providers.view') ? count('providers') : null,
@@ -34,15 +34,13 @@ export default async function DashboardPage({ searchParams }: PageProps<'/admin'
     count('providers', { status: 'ACTIVO', types: ['GUIA'] }),
     count('events'),
     count('events', { status: 'PUBLICADO', fromDate: new Date().toISOString() }),
-    supabase.from('visitor_stats').select('year, month, national_visitors, foreign_visitors').order('year').order('month'),
   ])
-  const stats = statsRes.data ?? []
-  const maxVisitors = Math.max(1, ...stats.map((s) => s.national_visitors + s.foreign_visitors))
-  const totalNational = stats.reduce((a, s) => a + s.national_visitors, 0)
-  const totalForeign = stats.reduce((a, s) => a + s.foreign_visitors, 0)
+  const mensual = totalMensual()
+  const maxVisitors = Math.max(1, ...mensual)
+  const totalVisitantes = totalAnual()
 
   const cards: [string, number | null, string?][] = [
-    ['Turistas (año, demo)', totalNational + totalForeign],
+    ['Visitantes 2026 (ene–jul)', totalVisitantes, `${RECURSOS_2026.length} recursos con datos completos`],
     ['Atractivos', attractions, `${published} publicados`],
     ['Prestadores', providers, `${active} activos`],
     ['Solicitudes por evaluar', pending],
@@ -75,24 +73,36 @@ export default async function DashboardPage({ searchParams }: PageProps<'/admin'
 
       <section className="mt-8 rounded-xl border border-line bg-white p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-semibold">Visitantes por mes — {stats[0]?.year ?? ''}</h2>
-          <p className="text-xs font-semibold text-amber-700">Datos de demostración (no oficiales)</p>
+          <h2 className="font-semibold">Visitantes por mes — 2026</h2>
+          <p className="text-xs font-semibold text-andes-700">Datos reales de la DIRCETUR</p>
         </div>
-        <div className="mt-2 flex gap-4 text-xs">
-          <span className="flex items-center gap-1"><span className="h-3 w-3 rounded-sm bg-brand-500" /> Nacionales: {totalNational.toLocaleString('es-PE')}</span>
-          <span className="flex items-center gap-1"><span className="h-3 w-3 rounded-sm bg-andes-600" /> Extranjeros: {totalForeign.toLocaleString('es-PE')}</span>
+        <div className="mt-2 flex flex-wrap gap-4 text-xs">
+          {RECURSOS_2026.map((r, i) => (
+            <span key={r.nombre} className="flex items-center gap-1">
+              <span className={`h-3 w-3 rounded-sm ${COLORES[i]}`} /> {r.nombre}: {r.mensual.reduce((a, b) => a + b, 0).toLocaleString('es-PE')}
+            </span>
+          ))}
         </div>
-        <div className="mt-4 flex h-56 items-end gap-2" role="img" aria-label="Gráfico de barras de visitantes nacionales y extranjeros por mes">
-          {stats.map((s) => (
-            <div key={`${s.year}-${s.month}`} className="flex flex-1 flex-col items-center gap-1">
-              <div className="flex w-full flex-col justify-end" style={{ height: '200px' }}>
-                <div className="w-full rounded-t bg-andes-600" style={{ height: `${(s.foreign_visitors / maxVisitors) * 200}px` }} title={`Extranjeros: ${s.foreign_visitors}`} />
-                <div className="w-full bg-brand-500" style={{ height: `${(s.national_visitors / maxVisitors) * 200}px` }} title={`Nacionales: ${s.national_visitors}`} />
+        <div className="mt-4 flex h-56 items-end gap-3" role="img" aria-label="Gráfico de visitantes por mes en 2026 por recurso turístico">
+          {MESES_2026.map((mes, m) => (
+            <div key={mes} className="flex flex-1 flex-col items-center gap-1">
+              <div className="flex w-full flex-col-reverse justify-start overflow-hidden rounded-t" style={{ height: '200px' }}>
+                {RECURSOS_2026.map((r, i) => (
+                  <div
+                    key={r.nombre}
+                    className={COLORES[i]}
+                    style={{ height: `${(r.mensual[m] / maxVisitors) * 200}px` }}
+                    title={`${r.nombre}: ${r.mensual[m].toLocaleString('es-PE')}`}
+                  />
+                ))}
               </div>
-              <span className="text-xs text-muted">{MONTHS[s.month - 1]}</span>
+              <span className="text-xs text-muted">{mes}</span>
             </div>
           ))}
         </div>
+        <p className="mt-4 text-xs text-muted">
+          Fuente: {RECURSOS_2026.map((r) => r.fuente).join('; ')}. Aeropuerto Alfredo Mendívil Duarte: {AEROPUERTO_2026.pasajerosEneroAbril.toLocaleString('es-PE')} pasajeros (llegadas y salidas) de enero a abril de 2026; no se suma a los visitantes.
+        </p>
       </section>
 
       <div className="mt-6 flex flex-wrap gap-3">
