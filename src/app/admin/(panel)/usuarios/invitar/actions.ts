@@ -28,7 +28,7 @@ export async function inviteUser(_prev: InviteState, formData: FormData): Promis
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
   const admin = createAdminClient()
   const { data, error } = await admin.auth.admin.inviteUserByEmail(email, {
-    redirectTo: `${site}/auth/confirm?next=/admin/nueva-contrasena`,
+    redirectTo: `${site}/auth/callback`,
   })
   if (error || !data.user) return { error: 'No se pudo enviar la invitación. Revisa si el correo ya tiene cuenta.' }
 
