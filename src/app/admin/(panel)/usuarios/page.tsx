@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { can, requirePermission } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { changeRole } from './actions'
@@ -15,9 +16,12 @@ export default async function UsersPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold">Usuarios y roles</h1>
-      <p className="text-sm text-muted">
-        Los usuarios se crean en Supabase Auth (registro o invitación). Aquí se asigna el rol, que define sus permisos (RBAC).
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold">Usuarios y roles</h1>
+        {canManage && <Link href="/admin/usuarios/invitar" className="btn-primary">Invitar usuario</Link>}
+      </div>
+      <p className="mt-1 text-sm text-muted">
+        Cada persona entra con su correo y su rol define lo que puede hacer (RBAC).
       </p>
       <div className="mt-4 overflow-x-auto rounded-xl border border-line bg-white">
         <table className="w-full text-left text-sm">
