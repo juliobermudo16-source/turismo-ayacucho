@@ -1,6 +1,7 @@
 'use client'
 
 import { useActionState } from 'react'
+import { PasswordInput } from '@/components/PasswordInput'
 import { setNewPassword, type PasswordState } from './actions'
 
 export function NewPasswordForm() {
@@ -10,11 +11,11 @@ export function NewPasswordForm() {
       {state.error && <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-800">{state.error}</p>}
       <div>
         <label htmlFor="password" className="label">Nueva contraseña</label>
-        <input id="password" name="password" type="password" autoComplete="new-password" required minLength={12} className="field" />
+        <PasswordInput id="password" name="password" autoComplete="new-password" required minLength={12} />
       </div>
       <div>
         <label htmlFor="confirm" className="label">Repítela</label>
-        <input id="confirm" name="confirm" type="password" autoComplete="new-password" required minLength={12} className="field" />
+        <PasswordInput id="confirm" name="confirm" autoComplete="new-password" required minLength={12} />
       </div>
       <button className="btn-primary w-full" disabled={pending}>{pending ? 'Guardando…' : 'Guardar contraseña'}</button>
     </form>

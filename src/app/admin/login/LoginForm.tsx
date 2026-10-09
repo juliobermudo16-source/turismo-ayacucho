@@ -1,6 +1,7 @@
 'use client'
 
 import { useActionState } from 'react'
+import { PasswordInput } from '@/components/PasswordInput'
 import { signIn } from './actions'
 
 export function LoginForm({ next }: { next: string }) {
@@ -16,7 +17,7 @@ export function LoginForm({ next }: { next: string }) {
       </div>
       <div>
         <label htmlFor="password" className="label">Contraseña</label>
-        <input id="password" name="password" type="password" autoComplete="current-password" required className="field" />
+        <PasswordInput id="password" name="password" autoComplete="current-password" required />
       </div>
       <button className="btn-primary w-full" disabled={pending}>{pending ? 'Ingresando…' : 'Ingresar'}</button>
     </form>
