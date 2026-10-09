@@ -57,6 +57,18 @@ export type Database = {
         Update: Partial<Database['public']['Tables']['events']['Insert']>
         Relationships: []
       }
+      estadisticas_visitantes: {
+        Row: {
+          anio: number; created_at: string; exonerados: number; extranjeros: number; fuente: string; id: number
+          local_count: number; mes: number; nacionales: number; recurso: string; total: number; updated_at: string; updated_by: string | null
+        }
+        Insert: {
+          anio: number; exonerados?: number; extranjeros?: number; fuente: string; local_count?: number; mes: number
+          nacionales?: number; recurso: string; updated_by?: string | null
+        }
+        Update: Partial<Database['public']['Tables']['estadisticas_visitantes']['Insert']>
+        Relationships: []
+      }
       permissions: {
         Row: { code: string; description: string }
         Insert: { code: string; description: string }
