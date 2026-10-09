@@ -135,9 +135,5 @@ insert into public.events (category, title, slug, description, starts_at, ends_a
    '2026-12-05 11:00-05', '2026-12-05 20:00-05', 'Centro histórico', 'Dirección de Turismo (demo)', -13.1640, -74.2235, 'PUBLICADO')
 on conflict (slug) do nothing;
 
--- Estadísticas FICTICIAS (demo) para graficar el dashboard
-insert into public.visitor_stats (year, month, national_visitors, foreign_visitors) values
-  (2026, 1, 8200, 1100), (2026, 2, 7600, 980), (2026, 3, 9100, 1250), (2026, 4, 12400, 1600),
-  (2026, 5, 8800, 1300), (2026, 6, 9300, 1450), (2026, 7, 11800, 2100), (2026, 8, 10900, 1900),
-  (2026, 9, 9000, 1400)
-on conflict (year, month) do nothing;
+-- Las estadísticas de visitantes reales se cargan con la migración 20261008200000_estadisticas_visitantes.sql
+-- o desde el panel (Estadísticas → Importar Excel).
