@@ -17,20 +17,20 @@ export function PlaceCard({
   badge?: string | null
 }) {
   return (
-    <Link href={href} className="group flex flex-col overflow-hidden rounded-xl border border-line bg-white shadow-sm transition hover:shadow-md">
-      <div className="relative aspect-[16/10] bg-gradient-to-br from-brand-100 to-amber-50">
+    <Link href={href} className="group flex flex-col overflow-hidden rounded-xl border border-line bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand-100 hover:shadow-lg">
+      <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-inca-oro/30 via-brand-100 to-andes-600/20">
         {image ? (
-          <Image src={image} alt="" fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover" />
+          <Image src={image} alt="" fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover transition duration-500 group-hover:scale-105" />
         ) : (
-          <span aria-hidden className="absolute inset-0 flex items-center justify-center text-4xl text-brand-500/40">
+          <span aria-hidden className="absolute inset-0 flex items-center justify-center text-4xl text-brand-500/50">
             ⛰
           </span>
         )}
-        {badge && <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-xs font-semibold">{badge}</span>}
+        {badge && <span className="absolute left-3 top-3 rounded-full bg-brand-500 px-2.5 py-0.5 text-xs font-semibold text-white shadow">{badge}</span>}
       </div>
       <div className="flex flex-1 flex-col gap-1 p-4">
-        <h3 className="font-semibold group-hover:text-brand-600">{title}</h3>
-        {subtitle && <p className="text-xs uppercase tracking-wide text-muted">{subtitle}</p>}
+        <h3 className="font-semibold transition group-hover:text-brand-600">{title}</h3>
+        {subtitle && <p className="text-xs font-semibold uppercase tracking-wide text-andes-700">{subtitle}</p>}
         {text && <p className="line-clamp-3 text-sm text-muted">{text}</p>}
       </div>
     </Link>

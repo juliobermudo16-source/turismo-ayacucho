@@ -15,7 +15,6 @@ export default async function HomePage() {
 
   return (
     <>
-      <div className="andean-stripe" aria-hidden />
       <section className="relative overflow-hidden bg-stone-950 text-white">
         {slides.length > 0 && <HeroSlideshow slides={slides} />}
         <div className="relative mx-auto max-w-6xl px-4 py-20 sm:py-32">
@@ -57,8 +56,8 @@ export default async function HomePage() {
           <ul className="grid gap-4 sm:grid-cols-2">
             {events.slice(0, 4).map((e) => (
               <li key={e.id}>
-                <Link href={`/eventos/${e.slug}`} className="block rounded-xl border border-line bg-white p-4 hover:shadow-md">
-                  <p className="text-xs font-semibold uppercase text-andes-700">{EVENT_CATEGORIES[e.category as keyof typeof EVENT_CATEGORIES]}</p>
+                <Link href={`/eventos/${e.slug}`} className="block rounded-xl border border-line border-l-4 border-l-inca-oro bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-md">
+                  <span className="inline-block rounded-full bg-andes-600 px-2.5 py-0.5 text-xs font-semibold text-white">{EVENT_CATEGORIES[e.category as keyof typeof EVENT_CATEGORIES]}</span>
                   <p className="font-semibold">{e.title}</p>
                   <p className="text-sm text-muted">{formatDateRange(e.starts_at, e.ends_at)} · {e.venue}</p>
                 </Link>
