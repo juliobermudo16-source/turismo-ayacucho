@@ -33,6 +33,7 @@ export default async function HospedajePage({ searchParams }: PageProps<'/admin/
 
       <section className="mt-6 rounded-xl border border-line bg-white p-6">
         <h2 className="text-lg font-bold">Subir formulario anonimizado</h2>
+        <a href="/admin/hospedaje/plantilla" className="btn-secondary mt-4 inline-block">Descargar plantilla (.xlsx)</a>
         <div className="mt-4">
           <ImportForm />
         </div>

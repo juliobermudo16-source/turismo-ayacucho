@@ -19,10 +19,10 @@ export function ImportForm() {
         </p>
       )}
       <div>
-        <label htmlFor="archivo" className="label">Archivo CSV anonimizado</label>
-        <input id="archivo" name="archivo" type="file" accept=".csv,text/csv" required className="field" />
+        <label htmlFor="archivo" className="label">Archivo Excel (.xlsx) del formulario anonimizado</label>
+        <input id="archivo" name="archivo" type="file" accept=".xlsx,.csv" required className="field" />
         <p className="mt-1 text-xs text-muted">
-          Sin RUC, razón social, dirección, teléfono ni correo. El archivo con esos datos se rechaza completo.
+          Sin RUC, razón social, dirección, teléfono ni correo. Si el archivo trae esos datos, se rechaza completo.
         </p>
       </div>
       <button className="btn-primary" disabled={pending}>{pending ? 'Guardando…' : 'Subir y agregar'}</button>
