@@ -11,6 +11,7 @@ const NAV = [
   { href: '/admin/atractivos', label: 'Atractivos', perm: 'attractions.view' },
   { href: '/admin/prestadores', label: 'Prestadores', perm: 'providers.view' },
   { href: '/admin/estadisticas', label: 'Estadísticas', perm: 'dashboard.view' },
+  { href: '/admin/hospedaje', label: 'Hospedaje', perm: 'statistics.manage' },
   { href: '/admin/eventos', label: 'Eventos', perm: 'events.view' },
   { href: '/admin/reportes', label: 'Reportes', perm: 'reports.view' },
   { href: '/admin/usuarios', label: 'Usuarios', perm: 'users.view' },
