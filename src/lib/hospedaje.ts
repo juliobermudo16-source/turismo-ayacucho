@@ -21,7 +21,7 @@ export const CAMPOS_PERSONALES = [
 ] as const
 
 /** Campos numéricos que sí se agregan. */
-const NUMERICOS = [
+export const CAMPOS_NUMERICOS = [
   'habitacionesOfertadas',
   'plazasOfertadas',
   'habitacionesOcupadas',
@@ -33,7 +33,7 @@ const NUMERICOS = [
   'pernoctacionesNacionales',
 ] as const
 
-export type CampoNumerico = (typeof NUMERICOS)[number]
+export type CampoNumerico = (typeof CAMPOS_NUMERICOS)[number]
 
 /** Registro ya limpio: solo ubicación, tipo, periodo y cifras. */
 export type RegistroHospedaje = {
@@ -73,7 +73,7 @@ export function sanitizarRegistro(entrada: EntradaHospedaje): RegistroHospedaje 
   const tipo = texto(entrada.tipo).toUpperCase()
   if (anio < 2000 || anio > 2100 || mes < 1 || mes > 12 || !provincia || !tipo) return null
 
-  const cifras = Object.fromEntries(NUMERICOS.map((c) => [c, numero(entrada[c])])) as Record<CampoNumerico, number>
+  const cifras = Object.fromEntries(CAMPOS_NUMERICOS.map((c) => [c, numero(entrada[c])])) as Record<CampoNumerico, number>
   return { anio, mes, region, provincia, distrito, tipo, ...cifras }
 }
 
@@ -102,7 +102,7 @@ export function agregarHospedaje(registros: RegistroHospedaje[], minimo = MIN_ES
     .map((g) => {
       const base = { anio: g[0].anio, mes: g[0].mes, provincia: g[0].provincia, tipo: g[0].tipo, establecimientos: g.length }
       if (g.length < minimo) return { ...base, publicable: false }
-      const sumas = Object.fromEntries(NUMERICOS.map((c) => [c, g.reduce((a, r) => a + r[c], 0)])) as Record<CampoNumerico, number>
+      const sumas = Object.fromEntries(CAMPOS_NUMERICOS.map((c) => [c, g.reduce((a, r) => a + r[c], 0)])) as Record<CampoNumerico, number>
       return { ...base, publicable: true, ...sumas }
     })
     .sort((a, b) => a.anio - b.anio || a.mes - b.mes || a.provincia.localeCompare(b.provincia, 'es') || a.tipo.localeCompare(b.tipo, 'es'))

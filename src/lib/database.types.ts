@@ -69,6 +69,24 @@ export type Database = {
         Update: Partial<Database['public']['Tables']['estadisticas_visitantes']['Insert']>
         Relationships: []
       }
+      // Pendiente de regenerar con generate_typescript_types tras aplicar 20261015120000_hospedaje_agregado.sql
+      estadisticas_hospedaje: {
+        Row: {
+          anio: number; arribos: number | null; arribos_extranjeros: number | null; arribos_nacionales: number | null
+          created_at: string; establecimientos: number; fuente: string; habitaciones_ocupadas: number | null
+          habitaciones_ofertadas: number | null; id: number; mes: number; pernoctaciones: number | null
+          pernoctaciones_extranjeros: number | null; pernoctaciones_nacionales: number | null; plazas_ofertadas: number | null
+          provincia: string; publicable: boolean; tipo: string; updated_at: string; updated_by: string | null
+        }
+        Insert: {
+          anio: number; establecimientos: number; mes: number; provincia: string; publicable?: boolean; tipo: string
+          arribos?: number | null; arribos_extranjeros?: number | null; arribos_nacionales?: number | null
+          habitaciones_ocupadas?: number | null; habitaciones_ofertadas?: number | null; pernoctaciones?: number | null
+          pernoctaciones_extranjeros?: number | null; pernoctaciones_nacionales?: number | null; plazas_ofertadas?: number | null
+        }
+        Update: Partial<Database['public']['Tables']['estadisticas_hospedaje']['Insert']>
+        Relationships: []
+      }
       permissions: {
         Row: { code: string; description: string }
         Insert: { code: string; description: string }
