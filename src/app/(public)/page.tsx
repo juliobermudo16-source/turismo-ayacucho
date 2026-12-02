@@ -32,6 +32,23 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-4 pt-12">
+        <h2 className="text-2xl font-bold">¿Qué te gustaría vivir?</h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ['Historia y arqueología', 'Wari, Vilcashuamán y la Pampa de la Batalla de Ayacucho.'],
+            ['Fe y arte religioso', 'Catedral, iglesias coloniales y retablos ayacuchanos.'],
+            ['Naturaleza y paisajes', 'Cañones, formaciones rocosas y reservas andinas.'],
+            ['Artesanía y tradición', 'Talleres textiles y el barrio de Santa Ana.'],
+          ].map(([titulo, texto]) => (
+            <Link key={titulo} href="/atractivos" className="block rounded-xl border border-line border-t-4 border-t-brand-500 bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-md">
+              <p className="font-semibold">{titulo}</p>
+              <p className="mt-1 text-sm text-muted">{texto}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <section className="mx-auto max-w-6xl px-4 py-12">
         <div className="mb-6 flex items-end justify-between">
           <h2 className="text-2xl font-bold">Atractivos destacados</h2>
