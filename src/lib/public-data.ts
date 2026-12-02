@@ -122,6 +122,21 @@ export async function getMapPoints(): Promise<MapPoint[]> {
   ]
 }
 
+/** Cifras reales de visitantes del año más reciente, para la portada (sin datos personales). */
+export async function resumenVisitantes() {
+  const supabase = createPublicClient()
+  const { data } = await supabase.from('estadisticas_visitantes').select('anio, mes, recurso, total')
+  if (!data || data.length === 0) return null
+  const anio = Math.max(...data.map((f) => f.anio))
+  const delAnio = data.filter((f) => f.anio === anio)
+  return {
+    anio,
+    total: delAnio.reduce((a, f) => a + (f.total ?? 0), 0),
+    recursos: new Set(delAnio.map((f) => f.recurso)).size,
+    meses: new Set(delAnio.map((f) => f.mes)).size,
+  }
+}
+
 export function formatDateRange(starts: string, ends: string | null): string {
   const fmt = new Intl.DateTimeFormat('es-PE', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Lima' })
   return ends ? `${fmt.format(new Date(starts))} — ${fmt.format(new Date(ends))}` : fmt.format(new Date(starts))

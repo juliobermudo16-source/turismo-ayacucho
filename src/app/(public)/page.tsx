@@ -2,12 +2,16 @@ import Link from 'next/link'
 import { HeroSlideshow } from '@/components/HeroSlideshow'
 import { PlaceCard } from '@/components/PlaceCard'
 import { EVENT_CATEGORIES } from '@/lib/domain'
-import { formatDateRange, listAttractions, listEvents } from '@/lib/public-data'
+import { formatDateRange, listAttractions, listEvents, resumenVisitantes } from '@/lib/public-data'
 
 export const revalidate = 300
 
 export default async function HomePage() {
-  const [attractions, events] = await Promise.all([listAttractions({ sort: 'recientes' }), listEvents({ upcomingOnly: true })])
+  const [attractions, events, visitantes] = await Promise.all([
+    listAttractions({ sort: 'recientes' }),
+    listEvents({ upcomingOnly: true }),
+    resumenVisitantes(),
+  ])
   const slides = attractions
     .filter((a) => a.cover_image_url)
     .slice(0, 5)
@@ -31,6 +35,26 @@ export default async function HomePage() {
           <p className="mt-10 text-xs text-white/70">Fotos de Wikimedia Commons con licencia Creative Commons; crédito en cada atractivo.</p>
         </div>
       </section>
+
+      {visitantes && (
+        <section className="border-b border-line bg-white">
+          <dl className="mx-auto grid max-w-6xl gap-6 px-4 py-8 text-center sm:grid-cols-3">
+            <div>
+              <dt className="text-sm text-muted">Visitantes registrados en {visitantes.anio}</dt>
+              <dd className="text-3xl font-bold text-brand-700">{visitantes.total.toLocaleString('es-PE')}</dd>
+            </div>
+            <div>
+              <dt className="text-sm text-muted">Recursos con registro</dt>
+              <dd className="text-3xl font-bold text-brand-700">{visitantes.recursos}</dd>
+            </div>
+            <div>
+              <dt className="text-sm text-muted">Meses con datos oficiales</dt>
+              <dd className="text-3xl font-bold text-brand-700">{visitantes.meses}</dd>
+            </div>
+          </dl>
+          <p className="pb-6 text-center text-xs text-muted">Fuente: DIRCETUR Ayacucho y MINCETUR. Cifras del registro del año en curso.</p>
+        </section>
+      )}
 
       <section className="mx-auto max-w-6xl px-4 pt-12">
         <h2 className="text-2xl font-bold">¿Qué te gustaría vivir?</h2>
