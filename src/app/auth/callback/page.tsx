@@ -4,7 +4,10 @@ import { createBrowserClient } from '@supabase/ssr'
 import { useEffect, useState } from 'react'
 
 /**
- * Recibe el enlace de invitación o de recuperación que Supabase envía con la sesión en el hash (#access_token=…).
+ * Recibe los enlaces de Supabase en sus dos formatos:
+ * - Invitación: la sesión llega en el hash (#access_token=…).
+ * - Recuperación (flujo PKCE): llega un código en la URL (?code=…), que se canjea por la sesión
+ *   con el verificador guardado en este navegador al pedir el enlace.
  * Abre la sesión y lleva a la persona a crear su contraseña.
  */
 export default function AuthCallbackPage() {
@@ -12,11 +15,14 @@ export default function AuthCallbackPage() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.hash.replace(/^#/, ''))
+    const query = new URLSearchParams(window.location.search)
     const accessToken = params.get('access_token')
     const refreshToken = params.get('refresh_token')
-    const type = params.get('type')
+    const code = query.get('code')
+    // Solo la recuperación usa ?code= en este sistema; las invitaciones llegan por el hash
+    const type = code ? 'recovery' : params.get('type')
 
-    if (!accessToken || !refreshToken) {
+    if (!code && (!accessToken || !refreshToken)) {
       window.location.replace('/admin/recuperar?error=enlace')
       return
     }
@@ -25,8 +31,10 @@ export default function AuthCallbackPage() {
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
     )
-    supabase.auth
-      .setSession({ access_token: accessToken, refresh_token: refreshToken })
+    const sesion = code
+      ? supabase.auth.exchangeCodeForSession(code)
+      : supabase.auth.setSession({ access_token: accessToken!, refresh_token: refreshToken! })
+    sesion
       .then(({ error }) => {
         if (error) {
           setMessage('El enlace no es válido o ya venció.')
