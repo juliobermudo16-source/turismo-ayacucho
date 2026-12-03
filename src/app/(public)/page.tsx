@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { HeroSlideshow } from '@/components/HeroSlideshow'
 import { PlaceCard } from '@/components/PlaceCard'
@@ -5,6 +6,15 @@ import { EVENT_CATEGORIES } from '@/lib/domain'
 import { formatDateRange, listAttractions, listEvents, resumenVisitantes } from '@/lib/public-data'
 
 export const revalidate = 300
+
+const GALERIA_LIBRE = [
+  { src: '/images/ayacucho-libre/catedral-ayacucho-flickr.webp', alt: 'Catedral de Ayacucho', credito: 'Foto: EduardoZambrano (Flickr), CC BY-SA 2.0', w: 1920, h: 988 },
+  { src: '/images/ayacucho-libre/convento.webp', alt: 'Convento en Ayacucho', credito: 'Foto: Ricardo Elías (Flickr), CC BY 2.0', w: 1920, h: 1440 },
+  { src: '/images/ayacucho-libre/el-nazareno-huamanga.webp', alt: 'El Nazareno, patrono de Huamanga', credito: 'Foto: Ilawa13, CC BY-SA 4.0', w: 1277, h: 1185 },
+  { src: '/images/ayacucho-libre/plaza-san-juan-de-toros.webp', alt: 'Plaza San Juan de Toros', credito: 'Foto de dominio público (Wikimedia Commons)', w: 1023, h: 736 },
+  { src: '/images/ayacucho-libre/plazuela-santa-clara.webp', alt: 'Plazuela de Santa Clara', credito: 'Foto de dominio público (Wikimedia Commons)', w: 1023, h: 559 },
+]
+
 
 export default async function HomePage() {
   const [attractions, events, visitantes] = await Promise.all([
@@ -71,6 +81,18 @@ export default async function HomePage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-12">
+        <h2 className="text-2xl font-bold">Ayacucho en imágenes</h2>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {GALERIA_LIBRE.map((f) => (
+            <li key={f.src} className="overflow-hidden rounded-xl border border-line bg-white">
+              <Image src={f.src} alt={f.alt} width={f.w} height={f.h} className="h-56 w-full object-cover" />
+              <p className="p-3 text-xs text-muted">{f.alt}. {f.credito}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-12">
