@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Map from '@/components/map/Map'
 import { PlaceCard } from '@/components/PlaceCard'
 import { PROVIDER_TYPES } from '@/lib/domain'
+import { fotoDemoLocal } from '@/lib/demo-fotos'
 import { listProviders, providerLayer } from '@/lib/public-data'
 
 export const metadata: Metadata = {
@@ -85,7 +86,7 @@ export default async function ProvidersPage({ searchParams }: PageProps<'/presta
           {items.map((p) => (
             <PlaceCard key={p.id} href={`/prestadores/${p.slug}`} title={p.trade_name}
               subtitle={`${PROVIDER_TYPES[p.type as keyof typeof PROVIDER_TYPES]}${p.price_range ? ' · ' + PRICE[p.price_range] : ''}`}
-              text={p.description} image={p.cover_image_url ?? ILUSTRACION[p.type] ?? null}
+              text={p.description} image={fotoDemoLocal(p.slug) ?? p.cover_image_url ?? ILUSTRACION[p.type] ?? null}
               badge={PROVIDER_TYPES[p.type as keyof typeof PROVIDER_TYPES]} />
           ))}
         </div>
