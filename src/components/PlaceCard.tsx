@@ -22,8 +22,8 @@ export function PlaceCard({
         {image ? (
           <Image src={image} alt="" fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover transition duration-500 group-hover:scale-105" />
         ) : (
-          <span aria-hidden className="absolute inset-0 flex items-center justify-center text-4xl text-brand-500/50">
-            ⛰
+          <span aria-hidden className="absolute inset-0 flex items-center justify-center px-6 text-center font-bold uppercase tracking-widest text-brand-700/60">
+            {badge ?? 'Turismo Ayacucho'}
           </span>
         )}
         {badge && <span className="absolute left-3 top-3 rounded-full bg-brand-500 px-2.5 py-0.5 text-xs font-semibold text-white shadow">{badge}</span>}

@@ -77,7 +77,8 @@ export default async function ProvidersPage({ searchParams }: PageProps<'/presta
           {items.map((p) => (
             <PlaceCard key={p.id} href={`/prestadores/${p.slug}`} title={p.trade_name}
               subtitle={`${PROVIDER_TYPES[p.type as keyof typeof PROVIDER_TYPES]}${p.price_range ? ' · ' + PRICE[p.price_range] : ''}`}
-              text={p.description} image={p.cover_image_url} />
+              text={p.description} image={p.cover_image_url}
+              badge={PROVIDER_TYPES[p.type as keyof typeof PROVIDER_TYPES]} />
           ))}
         </div>
       )}
