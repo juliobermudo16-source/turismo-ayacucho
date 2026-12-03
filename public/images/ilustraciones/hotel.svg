@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Ilustración de hotel">
+  <rect width="800" height="500" fill="#fdf3e4"/>
+  <rect y="360" width="800" height="140" fill="#2f6b3a"/>
+  <path d="M0 300 L160 170 L300 290 L430 150 L620 300 L800 210 L800 360 L0 360 Z" fill="#c2410c" opacity="0.18"/>
+  <rect x="200" y="120" width="400" height="250" rx="6" fill="#b45309"/>
+  <rect x="180" y="100" width="440" height="30" rx="4" fill="#7c2d12"/>
+  <g fill="#fde68a">
+    <rect x="235" y="165" width="60" height="70" rx="3"/><rect x="370" y="165" width="60" height="70" rx="3"/><rect x="505" y="165" width="60" height="70" rx="3"/>
+    <rect x="235" y="265" width="60" height="70" rx="3"/><rect x="370" y="265" width="60" height="70" rx="3"/><rect x="505" y="265" width="60" height="70" rx="3"/>
+  </g>
+  <rect x="370" y="300" width="60" height="70" rx="3" fill="#7c2d12"/>
+  <path d="M120 360 Q400 340 680 360" stroke="#fde68a" stroke-width="4" fill="none" stroke-dasharray="10 12"/>
+  <text x="400" y="460" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#fdf3e4" font-weight="700">HOTEL</text>
+</svg>

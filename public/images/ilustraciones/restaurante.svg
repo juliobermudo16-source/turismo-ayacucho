@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Ilustración de restaurante">
+  <rect width="800" height="500" fill="#fff7ed"/>
+  <rect y="350" width="800" height="150" fill="#9a3412"/>
+  <rect x="200" y="190" width="400" height="20" rx="4" fill="#7c2d12"/>
+  <g fill="#fde68a"><rect x="230" y="120" width="60" height="70" rx="3"/><rect x="370" y="120" width="60" height="70" rx="3"/><rect x="510" y="120" width="60" height="70" rx="3"/></g>
+  <circle cx="400" cy="300" r="70" fill="#fdf3e4" stroke="#c2410c" stroke-width="12"/>
+  <path d="M380 240 Q400 220 420 240" stroke="#15803d" stroke-width="8" fill="none"/>
+  <text x="400" y="460" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#fff7ed" font-weight="700">RESTAURANTE</text>
+</svg>
