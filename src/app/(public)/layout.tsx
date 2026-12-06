@@ -39,7 +39,7 @@ export default function PublicLayout({ children }: LayoutProps<'/'>) {
         <div className="mx-auto grid max-w-6xl gap-4 px-4 py-10 text-sm sm:grid-cols-2">
           <div>
             <p className="font-semibold text-white">Plataforma Turística — Proyecto académico</p>
-            <p className="mt-1 text-stone-400">Los prestadores, eventos y estadísticas marcados como “(demo)” son ficticios.</p>
+            <p className="mt-1 text-stone-400">Fuentes: hospedajes del Directorio de Prestadores Calificados del MINCETUR; estadísticas de la DIRCETUR Ayacucho y el MINCETUR; fotos de Wikimedia Commons con licencia libre. Los eventos marcados como “(demo)” son de ejemplo.</p>
           </div>
           <div className="sm:text-right">
             <Link href="/admin" className="font-medium text-inca-oro underline underline-offset-4 hover:text-white">
