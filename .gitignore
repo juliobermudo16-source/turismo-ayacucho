@@ -49,3 +49,6 @@ next-env.d.ts
 /playwright-report/
 /test-results/
 /load/k6/resultados/*.json
+
+.mcp.json
+
