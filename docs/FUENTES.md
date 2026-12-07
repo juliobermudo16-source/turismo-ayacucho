@@ -25,9 +25,49 @@ Coordenadas consultadas en OpenStreetMap (Nominatim) y contrastadas con la fuent
 | Mirador de Acuchimay | `-13.17139, -74.22159` (OSM, cerca del límite con San Juan Bautista) | Distrito de Carmen Alto según varias fuentes turísticas; OSM lo ubica en San Juan Bautista | Fer121, *Mirador del Cerro Acuchimay.jpg*, CC BY-SA 3.0 |
 | Barrio de Santa Ana | `-13.16936, -74.23227` (OSM: Centro Poblado Barrio de Santa Ana) | Wikipedia (es): antiguo centro, artesanía | Imagen ilustrativa generada con IA (Google Stitch), rotulada como tal |
 
+### Catálogo completo (migración `20261208120000_catalogo_completo.sql`)
+
+Coordenadas de OpenStreetMap (Nominatim). Descripciones basadas en el documento *Especificación de Plataforma Turística - Región Ayacucho* y en las fuentes oficiales que cita.
+
+| Atractivo | Coordenadas (OSM) | Ubicación | Foto (licencia) |
+|---|---|---|---|
+| Templo de Santo Domingo | `-13.15847, -74.22544` | Ayacucho, Huamanga | Santiagostucchi, CC BY-SA 4.0 |
+| Arco del Triunfo | `-13.16316, -74.22700` | Ayacucho, Huamanga | Johnattan Rupire, CC BY-SA 4.0 |
+| Museo de la Memoria "Para que no se repita" (ANFASEP) | `-13.14982, -74.22800` | Ayacucho, Huamanga | Shapiroh, CC BY-SA 3.0 |
+| Pueblo artesanal de Quinua | `-13.04899, -74.13932` | Quinua, Huamanga | Randal Sheppard, CC BY-SA 2.0 |
+| Cañones de Qorihuillca | `-13.14089, -74.24826` | Ayacucho, Huamanga | Morales Cynthia, CC BY-SA 4.0 |
+| Catarata de Pumapaqcha | `-13.45111, -74.21145` | Los Morochucos, Cangallo | Sin imagen (no hay foto libre) |
+| Bosque de Puyas de Raimondi de Titankayocc | `-13.55026, -73.98948` | Vischongo, Vilcas Huamán | Pepe Roque, CC BY-SA 3.0 (*Puya raimondii* en Ayacucho) |
+| Intihuatana y Laguna de Pomacocha | `-13.59673, -74.01448` | Vischongo, Vilcas Huamán | AgainErick, CC BY-SA 3.0 |
+| Sarhua y sus tablas pintadas | `-13.67291, -74.31987` | Sarhua, Víctor Fajardo | Odelon, CC BY-SA 3.0 |
+| Andamarca y el Valle del Sondondo | `-14.38757, -73.96200` | Carmen Salcedo, Lucanas | Sin imagen (no hay foto libre) |
+| Lago Parinacochas | `-15.29302, -73.69047` | Puyusca, Parinacochas | Pierre-Olivier Combelles, CC BY 3.0 |
+| Volcán Sara Sara | `-15.32358, -73.45030` | Puyusca, Parinacochas | Edubucher, CC BY-SA 4.0 |
+
+Datos de viaje de los 23 atractivos:
+
+- **Distancia y tiempo por carretera** desde la Plaza Mayor de Huamanga (`-13.16086, -74.22514`): router público OSRM (`router.project-osrm.org`) sobre OpenStreetMap. Son estimaciones en vehículo; el tiempo real sube en temporada de lluvias.
+- **Altitud**: modelo de terreno SRTM 90 m (OpenTopoData), contrastada con la altitud de las capitales provinciales del documento de especificación.
+- **Mejor época, duración y recomendaciones por altitud**: matriz de seguridad, altitud y temporadas (sección 7.2 del documento de especificación).
+- **Rutas**: los 6 circuitos y los 2 corredores referenciales (Esmeralda de los Andes y Selva alta / VRAEM) siguen el documento de especificación. Los corredores referenciales se rotulan así porque sus lugares aún no tienen ficha verificada.
+
+### Calendario festivo (migraciones `20261208120100` y `20261208120200`)
+
+- Fechas del calendario festivo tradicional de Ayacucho y del documento de especificación. Todas se publican como **fechas referenciales**, con el aviso de confirmar con la municipalidad o la DIRCETUR.
+- Fechas móviles calculadas para 2027: Carnaval (antes del Miércoles de Ceniza, 10 de febrero de 2027) y Semana Santa (Domingo de Ramos 21 de marzo a Domingo de Pascua 28 de marzo de 2027).
+- Semana Santa de Ayacucho: Patrimonio Cultural de la Nación, Resolución Viceministerial N.° 000226-2022-VMPCIC/MC. El Carnaval Ayacuchano **no** se presenta como patrimonio porque no se verificó la resolución.
+
+### Directorio
+
+- Mercado Nery García Zárate (`-13.14956, -74.23007`) y restaurante Sukre (`-13.16045, -74.22644`): ubicación de OpenStreetMap. No se publican precios, horarios ni cartas sin verificar.
+- El módulo `/reservas` es una **demostración**: no envía la solicitud, no pide datos personales y no muestra tarifas.
+
 ## Imágenes generadas con IA (Google Stitch)
 
-Las imágenes de `public/images/ia-stitch/` se generaron en el proyecto de Stitch "Turismo Ayacucho - juliosis.lat". No son fotografías de los lugares: en el portal siempre se muestran con el rótulo "Imagen ilustrativa generada con IA". Se usan en la portada, en hoteles sin foto propia y en atractivos sin foto libre disponible.
+Las imágenes de `public/images/ia-stitch/` se generaron en el proyecto de Stitch "Turismo Ayacucho - juliosis.lat". No son fotografías de los lugares ni de los establecimientos: en el portal siempre se muestran con el rótulo "Imagen ilustrativa (IA)". Se usan en la portada, en atractivos sin foto libre disponible, en hospedajes, restaurantes y mercados sin foto propia, y en la página de gastronomía.
+
+- `hospedaje-*.webp` y `hotel-*.webp`, `ecolodge-quinua.webp` (11 imágenes): se reparten por orden alfabético (`src/lib/imagenes-ia.ts`), así dos tarjetas seguidas no repiten imagen y cada hospedaje conserva la misma en todo el portal.
+- `plato-*.webp` (8 imágenes): una por plato o bebida de `/gastronomia`.
 
 ## Datos de demostración (no reales)
 
@@ -37,10 +77,12 @@ Las imágenes de `public/images/ia-stitch/` se generaron en el proyecto de Stitc
 
 ## Cómo se atribuyen las imágenes
 
-Cada foto muestra su crédito debajo de la imagen en la ficha del atractivo (campo `cover_credit`). La licencia CC BY-SA exige: crédito al autor, enlace a la licencia e indicar si hubo cambios. Las fotos se redimensionaron a 1280 px de ancho (cambio de tamaño) sin otras modificaciones.
+Cada foto muestra su crédito debajo de la imagen en la ficha del atractivo (campo `cover_credit`). La licencia CC BY-SA exige: crédito al autor, enlace a la licencia e indicar si hubo cambios. Las fotos se redimensionaron (1280 px de ancho; las del catálogo completo, 1600 px como máximo) y se convirtieron a WebP, sin otras modificaciones.
 
 Licencias:
+- CC BY 3.0: https://creativecommons.org/licenses/by/3.0/
 - CC BY-SA 2.0: https://creativecommons.org/licenses/by-sa/2.0/
+- CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/
 - CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
 
 Archivos locales: `public/images/atractivos/`.

@@ -6,9 +6,10 @@ import { distanceMeters, estimateTravelMinutes, formatDistance, orderByNearest }
 
 export type PlannerPlace = { id: string; name: string; kind: string; lat: number; lng: number; visitMinutes: number }
 
-export function Planner({ places }: { places: PlannerPlace[] }) {
+export function Planner({ places, initial = [] }: { places: PlannerPlace[]; initial?: string[] }) {
   const [days, setDays] = useState(2)
-  const [plan, setPlan] = useState<Record<string, number>>({}) // placeId → día (1..n)
+  // placeId → día (1..n). Los lugares que llegan desde "Guardar en mi itinerario" empiezan en el día 1.
+  const [plan, setPlan] = useState<Record<string, number>>(() => Object.fromEntries(initial.map((id) => [id, 1])))
   const [activeDay, setActiveDay] = useState(1)
 
   const byDay = useMemo(() => {

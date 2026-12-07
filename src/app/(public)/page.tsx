@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { HeroSlideshow } from '@/components/HeroSlideshow'
 import { EVENT_CATEGORIES } from '@/lib/domain'
 import { distanceMeters, formatDistance } from '@/lib/geo'
+import { imagenesHospedaje } from '@/lib/imagenes-ia'
 import { listAttractions, listEvents, listProviders, resumenVisitantes } from '@/lib/public-data'
 
 export const revalidate = 300
@@ -10,10 +11,10 @@ export const revalidate = 300
 const PLAZA_MAYOR = { lat: -13.1631, lng: -74.2236 }
 
 const EXPERIENCIAS = [
-  { titulo: 'Historia y arqueología', texto: 'Wari, Vilcashuamán y el santuario de la Pampa de Ayacucho.', img: '/images/atractivos/wari-vegachayoq-moqo.jpg', credito: 'Foto: Wikimedia Commons' },
-  { titulo: 'Fe y arte religioso', texto: 'Catedral, templos coloniales y la devoción de Semana Santa.', img: '/images/ia-stitch/iglesia-interior.webp', credito: 'Imagen ilustrativa generada con IA (Google Stitch)' },
-  { titulo: 'Naturaleza y paisajes', texto: 'Las pozas turquesas de Millpu, cañones y reservas andinas.', img: '/images/ia-stitch/millpu.webp', credito: 'Imagen ilustrativa generada con IA (Google Stitch)' },
-  { titulo: 'Artesanía y tradición', texto: 'Retablos, tejidos y talleres del barrio de Santa Ana.', img: '/images/ia-stitch/taller-santa-ana.webp', credito: 'Imagen ilustrativa generada con IA (Google Stitch)' },
+  { grupo: 'historia', titulo: 'Historia y arqueología', texto: 'Wari, Vilcashuamán y el santuario de la Pampa de Ayacucho.', img: '/images/atractivos/wari-vegachayoq-moqo.jpg', credito: 'Foto: Wikimedia Commons' },
+  { grupo: 'fe-artesania', titulo: 'Fe y arte religioso', texto: 'Catedral, templos coloniales y la devoción de Semana Santa.', img: '/images/ia-stitch/iglesia-interior.webp', credito: 'Imagen ilustrativa generada con IA (Google Stitch)' },
+  { grupo: 'naturaleza', titulo: 'Naturaleza y paisajes', texto: 'Las pozas turquesas de Millpu, cañones y reservas andinas.', img: '/images/ia-stitch/millpu.webp', credito: 'Imagen ilustrativa generada con IA (Google Stitch)' },
+  { grupo: 'fe-artesania', titulo: 'Artesanía y tradición', texto: 'Retablos, tejidos y talleres del barrio de Santa Ana.', img: '/images/ia-stitch/taller-santa-ana.webp', credito: 'Imagen ilustrativa generada con IA (Google Stitch)' },
 ]
 
 const GALERIA_LIBRE = [
@@ -22,13 +23,6 @@ const GALERIA_LIBRE = [
   { src: '/images/ayacucho-libre/plaza-san-juan-de-toros.webp', alt: 'Plaza San Juan de Toros', credito: 'Dominio público (Wikimedia Commons)', w: 1023, h: 736 },
   { src: '/images/ayacucho-libre/plazuela-santa-clara.webp', alt: 'Plazuela de Santa Clara', credito: 'Dominio público (Wikimedia Commons)', w: 1023, h: 559 },
 ]
-
-/** Imágenes ilustrativas generadas con IA en Stitch: no muestran al establecimiento. */
-const ILUSTRACION: Record<string, string> = {
-  HOTEL: '/images/ia-stitch/hotel-patio.webp',
-  HOSTAL: '/images/ia-stitch/hotel-habitacion.webp',
-  ALOJAMIENTO: '/images/ia-stitch/ecolodge-quinua.webp',
-}
 
 const estrellas = (descripcion: string | null) => Number(descripcion?.match(/\((\d) Estrella/)?.[1] ?? 0)
 const MES = (iso: string) => new Date(iso).toLocaleDateString('es-PE', { month: 'short', timeZone: 'America/Lima' }).replace('.', '')
@@ -59,6 +53,7 @@ export default async function HomePage() {
     .slice(0, 5)
     .map((a) => ({ src: a.cover_image_url!, alt: `Fotografía de ${a.name}` }))
   const destacados = attractions.filter((a) => a.cover_image_url).slice(0, 3)
+  const imagenes = imagenesHospedaje(hospedajes)
   const hoteles = [...hospedajes]
     .sort((a, b) => estrellas(b.description) - estrellas(a.description) || a.trade_name.localeCompare(b.trade_name, 'es'))
     .slice(0, 3)
@@ -115,7 +110,7 @@ export default async function HomePage() {
         <Encabezado etiqueta="Experiencias auténticas" titulo="¿Qué te gustaría vivir?" texto="Explora Ayacucho según tus intereses: desde complejos arqueológicos hasta talleres familiares de arte popular." />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {EXPERIENCIAS.map((e) => (
-            <Link key={e.titulo} href="/atractivos" className="group overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+            <Link key={e.titulo} href={`/atractivos?grupo=${e.grupo}`} className="group overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
               <div className="relative h-44 overflow-hidden">
                 {e.img.endsWith('.svg') ? (
                   // eslint-disable-next-line @next/next/no-img-element -- ilustración SVG local
@@ -176,7 +171,7 @@ export default async function HomePage() {
                   <Image src={h.cover_image_url} alt={`Fotografía de ${h.trade_name}`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
                 ) : (
                   <>
-                    <Image src={ILUSTRACION[h.type] ?? ILUSTRACION.HOTEL} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+                    <Image src={imagenes.get(h.slug) ?? '/images/ia-stitch/hotel-patio.webp'} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
                     <span className="absolute bottom-2 left-2 rounded bg-black/60 px-2 py-0.5 text-[11px] text-white">Imagen ilustrativa (IA)</span>
                   </>
                 )}

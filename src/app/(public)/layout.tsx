@@ -4,7 +4,7 @@ import { AsistenteTuristico } from '@/components/AsistenteTuristico'
 const NAV = [
   { href: '/atractivos', label: 'Qué visitar' },
   { href: '/prestadores?tipo=alojamiento', label: 'Dónde dormir' },
-  { href: '/prestadores?tipo=restaurante', label: 'Dónde comer' },
+  { href: '/gastronomia', label: 'Dónde comer' },
   { href: '/eventos', label: 'Eventos' },
   { href: '/mapa', label: 'Mapa' },
   { href: '/planificador', label: 'Planificador' },

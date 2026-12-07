@@ -11,13 +11,36 @@ export async function listAttractions(opts: { q?: string; category?: string; sor
   const supabase = createPublicClient()
   let query = supabase
     .from('attractions')
-    .select('id, name, slug, summary, district, latitude, longitude, cover_image_url, difficulty, published_at, categories!inner(name, slug)')
+    .select('id, name, slug, summary, district, province, latitude, longitude, cover_image_url, cover_credit, difficulty, published_at, altitude_m, road_km, road_minutes, best_season, visit_duration, featured, categories!inner(name, slug)')
     .eq('status', 'PUBLICADO')
     .is('deleted_at', null)
   if (opts.q) query = query.ilike('name', `%${opts.q.replace(/[%_,()]/g, '')}%`)
   if (opts.category) query = query.eq('categories.slug', opts.category)
   query = opts.sort === 'recientes' ? query.order('published_at', { ascending: false }) : query.order('name')
   const { data, error } = await query.limit(100)
+  if (error) throw error
+  return data
+}
+
+/** Rutas turísticas publicadas (módulo planificador). */
+export async function listRoutes() {
+  const supabase = createPublicClient()
+  const { data, error } = await supabase.from('routes').select('*').eq('status', 'PUBLICADO').order('sort')
+  if (error) throw error
+  return data
+}
+
+/** Eventos publicados que se cruzan con un rango de fechas (vista de calendario). */
+export async function listEventsBetween(desde: Date, hasta: Date) {
+  const supabase = createPublicClient()
+  const { data, error } = await supabase
+    .from('events')
+    .select('id, title, slug, category, starts_at, ends_at, venue, province, status')
+    .in('status', ['PUBLICADO', 'FINALIZADO'])
+    .is('deleted_at', null)
+    .lt('starts_at', hasta.toISOString())
+    .or(`ends_at.gte.${desde.toISOString()},and(ends_at.is.null,starts_at.gte.${desde.toISOString()})`)
+    .order('starts_at')
   if (error) throw error
   return data
 }
@@ -44,7 +67,7 @@ export async function listProviders(opts: { types?: string[]; q?: string; sort?:
   const supabase = createPublicClient()
   let query = supabase
     .from('providers')
-    .select('id, type, trade_name, slug, description, district, address, latitude, longitude, price_range, cover_image_url')
+    .select('id, type, trade_name, slug, description, district, address, latitude, longitude, price_range, cover_image_url, website')
     .eq('status', 'ACTIVO')
     .is('deleted_at', null)
   if (opts.types?.length) query = query.in('type', opts.types)
