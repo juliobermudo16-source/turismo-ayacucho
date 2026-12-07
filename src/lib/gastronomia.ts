@@ -24,7 +24,7 @@ export const GRUPOS_GASTRONOMIA: { clave: '' | Grupo; etiqueta: string }[] = [
   { clave: 'panaderia', etiqueta: 'Panadería y mercados' },
 ]
 
-const RESTAURANTES = { texto: 'Restaurantes del directorio', href: '/gastronomia#donde-comer' }
+const RESTAURANTES = { texto: 'Restaurantes registrados', href: '/gastronomia#restaurantes' }
 const MERCADO = { texto: 'Mercado Nery García Zárate', href: '/prestadores/mercado-nery-garcia-zarate-ayacucho' }
 
 const LISTA: Omit<Plato, 'imagen'>[] = [

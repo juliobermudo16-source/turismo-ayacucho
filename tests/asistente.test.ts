@@ -47,6 +47,27 @@ describe('componerRespuesta', () => {
     expect(r.texto).toMatch(/Aún no hay restaurantes/)
   })
 
+  it('recomienda restaurantes de mayor categoría y filtra por zona', () => {
+    const nota = 'Establecimiento registrado en el Directorio Nacional de Prestadores de Servicios Turísticos Calificados del MINCETUR.'
+    const conRestaurantes: Datos = {
+      ...datos,
+      prestadores: [
+        { trade_name: 'Uno', slug: 'uno', type: 'RESTAURANTE', district: 'AYACUCHO', description: `Restaurante (1 tenedor) · 10 mesas · 40 sillas. ${nota}` },
+        { trade_name: 'Tres', slug: 'tres', type: 'RESTAURANTE', district: 'AYACUCHO', description: `Restaurante (3 tenedores) · 30 mesas · 120 sillas. ${nota}` },
+        { trade_name: 'Dos turístico', slug: 'dos', type: 'RESTAURANTE', district: 'QUINUA', description: `Restaurante turístico (2 tenedores) · 20 mesas · 84 sillas. ${nota}` },
+        { trade_name: 'Dos', slug: 'dos-b', type: 'RESTAURANTE', district: 'QUINUA', description: `Restaurante (2 tenedores). ${nota}` },
+      ],
+    }
+    const todos = componerRespuesta('¿Dónde puedo comer?', conRestaurantes)
+    expect(todos.tarjetas.map((t) => t.titulo)).toEqual(['Tres', 'Dos turístico', 'Dos'])
+    expect(todos.tarjetas[1].subtitulo).toBe('Restaurante turístico · 2 tenedores · 20 mesas · QUINUA')
+    expect(todos.enlace?.href).toBe('/gastronomia#restaurantes')
+
+    const quinua = componerRespuesta('restaurantes en Quinua', conRestaurantes)
+    expect(quinua.tarjetas.map((t) => t.titulo)).toEqual(['Dos turístico', 'Dos'])
+    expect(quinua.enlace?.href).toBe('/gastronomia?zona=quinua#restaurantes')
+  })
+
   it('sugiere primero lo más cercano a la Plaza Mayor para un día', () => {
     const r = componerRespuesta('¿Qué visitar en 1 día?', datos)
     expect(r.tarjetas[0].titulo).toBe('Plaza Mayor de Huamanga')

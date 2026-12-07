@@ -113,14 +113,46 @@ test.describe('Planificador de rutas', () => {
 test.describe('Gastronomía', () => {
   test('muestra platos con imagen rotulada como IA y filtra bebidas', async ({ page }) => {
     await page.goto('/gastronomia')
-    await expect(page.getByRole('heading', { level: 1, name: 'Sabores y bebidas de Ayacucho' })).toBeVisible()
-    await expect(page.getByRole('heading', { level: 2, name: 'Puca picante' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: 'Dónde comer en Ayacucho' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 3, name: 'Puca picante' })).toBeVisible()
     await expect(page.getByText('Imagen ilustrativa (IA)').first()).toBeVisible()
 
     await page.getByRole('link', { name: /^Bebidas y macerados/ }).click()
     await expect(page).toHaveURL(/tipo=bebidas/)
-    await expect(page.getByRole('heading', { level: 2, name: /Chicha de jora/ })).toBeVisible()
-    await expect(page.getByRole('heading', { level: 2, name: 'Puca picante' })).toHaveCount(0)
+    await expect(page.getByRole('heading', { level: 3, name: /Chicha de jora/ })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 3, name: 'Puca picante' })).toHaveCount(0)
+  })
+
+  test('lista restaurantes del registro y filtra por zona', async ({ page }) => {
+    await page.goto('/gastronomia')
+    const restaurantes = page.locator('#restaurantes ul > li h3')
+    expect(await restaurantes.count()).toBeGreaterThan(50)
+    await expect(page.locator('#restaurantes').getByText(/^\d+ restaurantes$/)).toBeVisible()
+
+    await page.getByRole('navigation', { name: 'Zona' }).getByRole('link', { name: /^Quinua \(\d+\)$/ }).click()
+    await expect(page).toHaveURL(/zona=quinua/)
+    await expect(page.locator('#restaurantes').getByText(/^\d+ restaurantes en Quinua$/)).toBeVisible()
+    const distritos = await page.locator('#restaurantes ul > li .text-right').allTextContents()
+    expect(distritos.length).toBeGreaterThan(10)
+    expect(new Set(distritos)).toEqual(new Set(['Quinua']))
+
+    // Dos tarjetas seguidas no repiten la imagen ilustrativa, también con filtros
+    const rutas = (await rutasDeImagen(page, '#restaurantes ul > li img')).map(([, ruta]) => ruta)
+    for (let i = 1; i < rutas.length; i++) expect(rutas[i], `tarjetas ${i} y ${i + 1}`).not.toBe(rutas[i - 1])
+  })
+
+  test('la ficha de un restaurante muestra categoría y capacidad, sin datos del titular', async ({ page }) => {
+    await page.goto('/gastronomia?cat=turistico#restaurantes')
+    await page.locator('#restaurantes ul > li h3 a').first().click()
+    await expect(page).toHaveURL(/\/prestadores\//)
+    const datos = page.locator('main dl').first()
+    await expect(datos.getByText('Categoría')).toBeVisible()
+    await expect(datos.getByText(/^\d tenedor(es)?$/)).toBeVisible()
+    await expect(datos.getByText('Mesas')).toBeVisible()
+    await expect(datos.getByText('Sillas')).toBeVisible()
+    await expect(page.getByText('Imagen ilustrativa (IA): no muestra este establecimiento.')).toBeVisible()
+    const texto = await page.locator('main').innerText()
+    expect(texto).not.toMatch(/\bRUC\b|\b(10|20)\d{9}\b|@|\bDNI\b|representante legal/i)
   })
 })
 

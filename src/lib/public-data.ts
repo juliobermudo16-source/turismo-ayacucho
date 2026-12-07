@@ -73,7 +73,8 @@ export async function listProviders(opts: { types?: string[]; q?: string; sort?:
   if (opts.types?.length) query = query.in('type', opts.types)
   if (opts.q) query = query.ilike('trade_name', `%${opts.q.replace(/[%_,()]/g, '')}%`)
   query = opts.sort === 'precio' ? query.order('price_range', { ascending: true, nullsFirst: false }) : query.order('trade_name')
-  const { data, error } = await query.limit(100)
+  // Desempate estable: las imágenes ilustrativas se reparten según este orden
+  const { data, error } = await query.order('slug').limit(500)
   if (error) throw error
   return data
 }
