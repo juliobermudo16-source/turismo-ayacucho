@@ -6,6 +6,7 @@ import { JsonLd } from '@/components/JsonLd'
 import Map from '@/components/map/Map'
 import { EVENT_CATEGORIES } from '@/lib/domain'
 import { createPublicClient } from '@/lib/supabase/server'
+import { enlaceGoogleCalendar } from '@/lib/calendario'
 import { formatDateRange, getEvent } from '@/lib/public-data'
 
 export const revalidate = 300
@@ -38,6 +39,10 @@ export default async function EventPage({ params }: PageProps<'/eventos/[slug]'>
       <h1 className="mt-2 text-4xl font-bold">{e.title}</h1>
       <p className="mt-2 text-muted">{formatDateRange(e.starts_at, e.ends_at)}</p>
       <p className="text-muted">{e.venue}{e.organizer && ` · Organiza: ${e.organizer}`}</p>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <a href={enlaceGoogleCalendar(e)} target="_blank" rel="noopener noreferrer" className="btn-primary">Agregar a Google Calendar</a>
+        <a href={`/eventos/${e.slug}/ics`} className="btn-secondary">Descargar .ics (Apple, Outlook, Android)</a>
+      </div>
       {e.cover_image_url && (
         <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-xl">
           <Image src={e.cover_image_url} alt={e.title} fill sizes="(max-width: 896px) 100vw, 896px" className="object-cover" />
