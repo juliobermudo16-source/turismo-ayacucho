@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { imagenesHospedaje, TIPOS_HOSPEDAJE } from '@/lib/imagenes-ia'
+import { imagenesPrestadores, TIPOS_HOSPEDAJE } from '@/lib/imagenes-ia'
 import { listProviders } from '@/lib/public-data'
 import { ReservaDemo, type HospedajeReserva } from './ReservaDemo'
 
@@ -19,7 +19,7 @@ export default async function ReservasPage({ searchParams }: PageProps<'/reserva
   const sp = await searchParams
   const inicial = typeof sp.hospedaje === 'string' ? sp.hospedaje : undefined
   const lista = await listProviders({ types: TIPOS_HOSPEDAJE, sort: 'nombre' })
-  const imagenes = imagenesHospedaje(lista)
+  const imagenes = imagenesPrestadores(lista)
   const hospedajes: HospedajeReserva[] = lista.map((p) => ({
     slug: p.slug,
     nombre: titulo(p.trade_name),

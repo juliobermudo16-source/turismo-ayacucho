@@ -4,29 +4,25 @@ import Link from 'next/link'
 import Map from '@/components/map/Map'
 import { PROVIDER_TYPES } from '@/lib/domain'
 import { fotoDemoLocal } from '@/lib/demo-fotos'
-import { imagenesHospedaje, TIPOS_HOSPEDAJE } from '@/lib/imagenes-ia'
+import { imagenesPrestadores, TIPOS_HOSPEDAJE } from '@/lib/imagenes-ia'
 import { listProviders, providerLayer } from '@/lib/public-data'
+import { leerRegistro, textoTenedores } from '@/lib/registro'
 
 export const revalidate = 300
 
 export const metadata: Metadata = {
   title: 'Directorio de prestadores — Dónde dormir y comer',
-  description: 'Hospedajes del Directorio Nacional de Prestadores Calificados del MINCETUR, restaurantes y mercados de Ayacucho.',
+  description: 'Hospedajes y restaurantes del Directorio Nacional de Prestadores Calificados del MINCETUR y mercados de Ayacucho.',
   alternates: { canonical: '/prestadores' },
 }
 
 const GROUPS: Record<string, { label: string; types: string[] }> = {
   alojamiento: { label: 'Alojamiento', types: ['HOTEL', 'HOSTAL', 'ALOJAMIENTO'] },
-  restaurante: { label: 'Gastronomía', types: ['RESTAURANTE'] },
+  restaurante: { label: 'Restaurantes', types: ['RESTAURANTE'] },
   mercado: { label: 'Mercados', types: ['MERCADO'] },
   agencia: { label: 'Agencias y guías', types: ['AGENCIA', 'OPERADOR', 'GUIA'] },
 }
 
-/** Imágenes ilustrativas (IA, Stitch) de platos típicos para restaurantes y mercados sin foto propia. */
-const ILUSTRACION: Record<string, string> = {
-  RESTAURANTE: '/images/ia-stitch/plato-puca-picante.webp',
-  MERCADO: '/images/ia-stitch/plato-pan-chapla.webp',
-}
 const titulo = (s: string) => s.toLowerCase().replace(/(^|\s)\p{L}/gu, (c) => c.toUpperCase())
 
 export default async function ProvidersPage({ searchParams }: PageProps<'/prestadores'>) {
@@ -37,7 +33,7 @@ export default async function ProvidersPage({ searchParams }: PageProps<'/presta
   const view = sp.vista === 'mapa' ? 'mapa' : 'lista'
 
   const todos = await listProviders({ sort: 'nombre' })
-  const imagenes = imagenesHospedaje(todos)
+  const imagenes = imagenesPrestadores(todos)
   const distritos = [...new Set(todos.map((p) => p.district).filter((d): d is string => !!d))].sort((a, b) => a.localeCompare(b, 'es'))
   const items = todos.filter((p) =>
     (!tipo || GROUPS[tipo].types.includes(p.type)) &&
@@ -62,7 +58,7 @@ export default async function ProvidersPage({ searchParams }: PageProps<'/presta
           <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
             <div>
               <h1 className="max-w-xl font-display text-4xl font-semibold leading-tight sm:text-5xl">Directorio de prestadores</h1>
-              <p className="mt-3 max-w-xl text-muted">Hospedajes inscritos en el registro oficial del MINCETUR, restaurantes y mercados de Ayacucho.</p>
+              <p className="mt-3 max-w-xl text-muted">Hospedajes y restaurantes inscritos en el registro oficial del MINCETUR, y mercados de Ayacucho.</p>
             </div>
             <div className="flex items-center gap-3 rounded-2xl border border-line bg-white p-4 shadow-sm">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-andes-600 text-white" aria-hidden>✓</span>
@@ -120,8 +116,12 @@ export default async function ProvidersPage({ searchParams }: PageProps<'/presta
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((p) => {
               const propia = fotoDemoLocal(p.slug) ?? p.cover_image_url
-              const img = propia ?? imagenes.get(p.slug) ?? ILUSTRACION[p.type] ?? null
-              const estrellas = Number(p.description?.match(/\((\d) Estrella/)?.[1] ?? 0)
+              const img = propia ?? imagenes.get(p.slug) ?? null
+              const reg = leerRegistro(p.description)
+              const estrellas = reg?.tipo === 'hospedaje' ? reg.estrellas : 0
+              const etiqueta = reg?.tipo === 'restaurante'
+                ? `${reg.clase} · ${textoTenedores(reg.tenedores)}`
+                : `${PROVIDER_TYPES[p.type as keyof typeof PROVIDER_TYPES]}${estrellas > 0 ? ` ${estrellas} estrella${estrellas > 1 ? 's' : ''}` : ''}`
               const mincetur = p.description?.includes('MINCETUR')
               return (
                 <li key={p.id} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
@@ -135,12 +135,16 @@ export default async function ProvidersPage({ searchParams }: PageProps<'/presta
                   </Link>
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-brand-600">{PROVIDER_TYPES[p.type as keyof typeof PROVIDER_TYPES]}{estrellas > 0 && ` ${estrellas} estrella${estrellas > 1 ? 's' : ''}`}</span>
+                      <span className="font-semibold text-brand-600">{etiqueta}</span>
                       <span className="text-muted">{p.district && titulo(p.district)}</span>
                     </div>
                     <h3 className="mt-2 font-display text-xl font-semibold"><Link href={`/prestadores/${p.slug}`} className="hover:text-brand-600">{titulo(p.trade_name)}</Link></h3>
                     {estrellas > 0 && <p className="text-amber-500" aria-hidden>{'★'.repeat(estrellas)}</p>}
-                    <p className="mt-1 line-clamp-2 text-sm text-muted">{p.description?.split('. Establecimiento')[0].split('. Ubicación')[0]}</p>
+                    <p className="mt-1 line-clamp-2 text-sm text-muted">
+                      {reg?.tipo === 'restaurante'
+                        ? [p.address, reg.mesas && reg.sillas && `${reg.mesas} mesas · ${reg.sillas} sillas`].filter(Boolean).join(' · ')
+                        : p.description?.split('. Establecimiento')[0].split('. Ubicación')[0]}
+                    </p>
                     <div className="mt-auto flex items-center justify-between border-t border-line pt-4 text-xs">
                       <Link href={`/prestadores/${p.slug}`} className="font-semibold hover:underline">Ver ficha</Link>
                       {TIPOS_HOSPEDAJE.includes(p.type) && <Link href={`/reservas?hospedaje=${p.slug}`} className="font-semibold text-brand-600 hover:underline">Solicitar reserva →</Link>}

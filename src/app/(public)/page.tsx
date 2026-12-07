@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { HeroSlideshow } from '@/components/HeroSlideshow'
 import { EVENT_CATEGORIES } from '@/lib/domain'
 import { distanceMeters, formatDistance } from '@/lib/geo'
-import { imagenesHospedaje } from '@/lib/imagenes-ia'
+import { imagenesPrestadores } from '@/lib/imagenes-ia'
 import { listAttractions, listEvents, listProviders, resumenVisitantes } from '@/lib/public-data'
 
 export const revalidate = 300
@@ -53,7 +53,7 @@ export default async function HomePage() {
     .slice(0, 5)
     .map((a) => ({ src: a.cover_image_url!, alt: `Fotografía de ${a.name}` }))
   const destacados = attractions.filter((a) => a.cover_image_url).slice(0, 3)
-  const imagenes = imagenesHospedaje(hospedajes)
+  const imagenes = imagenesPrestadores(hospedajes)
   const hoteles = [...hospedajes]
     .sort((a, b) => estrellas(b.description) - estrellas(a.description) || a.trade_name.localeCompare(b.trade_name, 'es'))
     .slice(0, 3)

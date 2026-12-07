@@ -1,4 +1,6 @@
 import { distanceMeters, formatDistance } from './geo'
+import { leerRegistro, resumenRegistro } from './registro'
+import { ZONAS_COMIDA, zonaDe } from './restaurantes'
 
 /**
  * Asistente turístico sin IA externa: entiende la pregunta por palabras clave y
@@ -43,11 +45,14 @@ function tarjetaAtractivo(a: AtractivoDato): Tarjeta {
   return { titulo: a.name, subtitulo: [a.district, `a ${km} de la Plaza Mayor`].filter(Boolean).join(' · '), href: `/atractivos/${a.slug}`, mapa: enlaceComoLlegar(a) }
 }
 
-const tarjetaPrestador = (p: PrestadorDato): Tarjeta => ({
-  titulo: p.trade_name,
-  subtitulo: [p.description?.split('.')[0], p.district].filter(Boolean).join(' · '),
-  href: `/prestadores/${p.slug}`,
-})
+const tarjetaPrestador = (p: PrestadorDato): Tarjeta => {
+  const registro = leerRegistro(p.description)
+  return {
+    titulo: p.trade_name,
+    subtitulo: [registro ? resumenRegistro(registro) : p.description?.split('.')[0], p.district].filter(Boolean).join(' · '),
+    href: `/prestadores/${p.slug}`,
+  }
+}
 
 /** Palabras significativas de la pregunta que aparecen en el nombre. */
 function coincide(nombre: string, pregunta: string): boolean {
@@ -88,9 +93,25 @@ export function componerRespuesta(pregunta: string, datos: Datos): Respuesta {
     }
 
     case 'comida': {
-      const lista = datos.prestadores.filter((p) => p.type === 'RESTAURANTE').slice(0, 3)
-      if (lista.length === 0) return { texto: 'Aún no hay restaurantes verificados en el portal. Pronto se agregarán desde el registro oficial.', tarjetas: [], enlace: { texto: 'Ir a Dónde comer', href: '/prestadores?tipo=restaurante' } }
-      return { texto: 'Estos restaurantes están publicados en el portal:', tarjetas: lista.map(tarjetaPrestador) }
+      const t = normalizar(pregunta)
+      const zona = /\b(centro|huamanga|plaza)\b/.test(t) ? ZONAS_COMIDA[0] : ZONAS_COMIDA.find((z) => z.clave !== 'huamanga' && t.includes(z.clave))
+      let lista = datos.prestadores.filter((p) => p.type === 'RESTAURANTE' && (!zona || zonaDe(p.district) === zona.clave))
+      // Mejor categoría primero: más tenedores y, a igual número, restaurante turístico
+      const puntaje = (p: PrestadorDato) => {
+        const r = leerRegistro(p.description)
+        return r?.tipo === 'restaurante' ? r.tenedores * 2 + (r.turistico ? 1 : 0) : 0
+      }
+      lista = [...lista].sort((a, b) => puntaje(b) - puntaje(a)).slice(0, 3)
+      if (lista.length === 0) {
+        return zona
+          ? { texto: `Todavía no hay restaurantes publicados en ${zona.etiqueta}.`, tarjetas: [], enlace: { texto: 'Ver todos los restaurantes', href: '/gastronomia#restaurantes' } }
+          : { texto: 'Aún no hay restaurantes publicados en el portal.', tarjetas: [], enlace: { texto: 'Ir a Dónde comer', href: '/gastronomia' } }
+      }
+      return {
+        texto: `Restaurantes${zona ? ` en ${zona.etiqueta}` : ''} registrados en el portal, de mayor a menor categoría:`,
+        tarjetas: lista.map(tarjetaPrestador),
+        enlace: { texto: 'Ver todos los restaurantes', href: zona ? `/gastronomia?zona=${zona.clave}#restaurantes` : '/gastronomia#restaurantes' },
+      }
     }
 
     case 'eventos': {

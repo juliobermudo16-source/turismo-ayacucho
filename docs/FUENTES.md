@@ -59,6 +59,11 @@ Datos de viaje de los 23 atractivos:
 
 ### Directorio
 
+- **Restaurantes** (migración `20261209120000_restaurantes_mincetur.sql`): reporte de restaurantes de Ayacucho del Directorio Nacional de Prestadores de Servicios Turísticos Calificados (MINCETUR), en Excel. Se publican solo datos del establecimiento: nombre comercial, dirección del local, distrito, clase (restaurante o restaurante turístico), categoría en tenedores, número de mesas y de sillas, y la web cuando el local la declara.
+  - **No** se cargan RUC, razón social, teléfonos, correos, representante legal, DNI ni número de certificado. El Excel del reporte no se sube al repositorio.
+  - 77 registros del reporte → 73 locales: se unificaron los certificados repetidos de un mismo local (mismo distrito, nombre y dirección), conservando el más reciente. A los nombres se les quitó la forma societaria ("S.A.C.") y las comillas.
+  - El registro no trae coordenadas: la ficha muestra la dirección y un enlace de búsqueda en Google Maps, sin inventar un punto en el mapa.
+  - En `/gastronomia` se filtran por zona (ciudad de Huamanga, Quinua, Huanta y Luricocha, Vilcas Huamán y Vischongo, Puquio) y por categoría (`src/lib/restaurantes.ts`).
 - Mercado Nery García Zárate (`-13.14956, -74.23007`) y restaurante Sukre (`-13.16045, -74.22644`): ubicación de OpenStreetMap. No se publican precios, horarios ni cartas sin verificar.
 - El módulo `/reservas` es una **demostración**: no envía la solicitud, no pide datos personales y no muestra tarifas.
 
@@ -69,7 +74,7 @@ Datos de viaje de los 23 atractivos:
   - *Relieve*: [OpenTopoMap](https://opentopomap.org) (estilo CC BY-SA; datos de OpenStreetMap y del modelo de terreno SRTM). Es el fondo inicial cuando todos los puntos quedan a más de 8 km de Huamanga, donde el mapa de calles casi no tiene detalle.
   - Se descartó CARTO: sus teselas públicas ahora exigen una clave.
 - **Marcadores**: iconos SVG propios (`src/components/map/layers.ts`). Los lugares cercanos se agrupan con [Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster) mediante `react-leaflet-cluster` (ambos con licencia MIT).
-- **Hospedajes sin ubicación**: el registro del MINCETUR no publica la dirección. Su ficha no inventa un punto: muestra los atractivos de su distrito (o de la ciudad de Huamanga) y un enlace de búsqueda en Google Maps.
+- **Hospedajes y restaurantes sin ubicación**: el registro del MINCETUR no publica coordenadas (ni la dirección, en el caso de los hospedajes). Su ficha no inventa un punto: muestra los atractivos de su distrito (o de la ciudad de Huamanga) y un enlace de búsqueda en Google Maps.
 - **Eventos en varias localidades** ("Lucanas y Sucre", "Diversas provincias"): el punto es una referencia y la ficha lo indica.
 - **Foto de la portada de un evento**: si el evento no tiene foto propia, se usa la del atractivo que está a menos de 3 km del lugar, con su crédito ("Imagen del lugar: …"). Si no hay ninguno tan cerca, la portada va sin foto.
 
@@ -78,11 +83,11 @@ Datos de viaje de los 23 atractivos:
 Las imágenes de `public/images/ia-stitch/` se generaron en el proyecto de Stitch "Turismo Ayacucho - juliosis.lat". No son fotografías de los lugares ni de los establecimientos: en el portal siempre se muestran con el rótulo "Imagen ilustrativa (IA)". Se usan en la portada, en atractivos sin foto libre disponible, en hospedajes, restaurantes y mercados sin foto propia, y en la página de gastronomía.
 
 - `hospedaje-*.webp` y `hotel-*.webp`, `ecolodge-quinua.webp` (11 imágenes): se reparten por orden alfabético (`src/lib/imagenes-ia.ts`), así dos tarjetas seguidas no repiten imagen y cada hospedaje conserva la misma en todo el portal.
-- `plato-*.webp` (8 imágenes): una por plato o bebida de `/gastronomia`.
+- `plato-*.webp` (8 imágenes): una por plato o bebida de `/gastronomia`. Seis de ellas ilustran también a los restaurantes sin foto propia (no son platos de ese restaurante): cada restaurante evita la imagen del anterior en el listado completo y en los filtros por zona, distrito y categoría. `plato-pan-chapla.webp` ilustra a los mercados.
 
 ## Datos de demostración (no reales)
 
-- Prestadores "(demo)": ocultos con borrado lógico desde diciembre de 2026. Los hospedajes publicados son 27 empresas del Directorio Nacional de Prestadores de Servicios Turísticos Calificados (MINCETUR), sin datos personales.
+- Prestadores "(demo)": ocultos con borrado lógico desde diciembre de 2026. Los hospedajes publicados son 27 empresas y los restaurantes 73 locales del Directorio Nacional de Prestadores de Servicios Turísticos Calificados (MINCETUR), sin datos personales.
 - Eventos: Feria Artesanal Demo y Festival Gastronómico Demo (siguen marcados como "(demo)").
 - Las estadísticas de visitantes ya no son de ejemplo: son cifras de la DIRCETUR Ayacucho y el MINCETUR.
 

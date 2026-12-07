@@ -9,9 +9,10 @@ import { MapLinks } from '@/components/MapLinks'
 import { PROVIDER_TYPES } from '@/lib/domain'
 import { fotoDemoLocal } from '@/lib/demo-fotos'
 import { distanceMeters, formatDistance } from '@/lib/geo'
-import { imagenesHospedaje, TIPOS_HOSPEDAJE } from '@/lib/imagenes-ia'
+import { imagenesPrestadores, TIPOS_HOSPEDAJE } from '@/lib/imagenes-ia'
 import { createPublicClient } from '@/lib/supabase/server'
 import { getProvider, listAttractions, listProviders, providerLayer } from '@/lib/public-data'
+import { descripcionLibre, leerRegistro, resumenRegistro, textoTenedores } from '@/lib/registro'
 import { EMERGENCIAS } from '@/lib/viaje'
 
 export const revalidate = 300
@@ -28,23 +29,13 @@ export async function generateMetadata({ params }: PageProps<'/prestadores/[slug
 }
 
 const SCHEMA_TYPE: Record<string, string> = { HOTEL: 'Hotel', HOSTAL: 'Hostel', ALOJAMIENTO: 'LodgingBusiness', RESTAURANTE: 'Restaurant', AGENCIA: 'TravelAgency', MERCADO: 'LocalBusiness' }
-/** Imágenes ilustrativas (IA) para restaurantes y mercados sin foto propia, como en el directorio. */
-const ILUSTRACION: Record<string, string> = {
-  RESTAURANTE: '/images/ia-stitch/plato-puca-picante.webp',
-  MERCADO: '/images/ia-stitch/plato-pan-chapla.webp',
-}
 /** Distritos que forman la ciudad de Huamanga. */
 const CIUDAD_HUAMANGA = ['AYACUCHO', 'ANDRES AVELINO CACERES DORREGARAY', 'JESUS NAZARENO', 'SAN JUAN BAUTISTA', 'CARMEN ALTO']
 
 const titulo = (s: string) => (s === s.toUpperCase() ? s.toLowerCase().replace(/(^|\s)\p{L}/gu, (c) => c.toUpperCase()) : s)
 const normalizar = (s: string | null | undefined) => (s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().trim()
-
-/** Datos del registro del MINCETUR que vienen en la descripción: «Hotel (3 Estrellas) · 67 habitaciones · 149 camas». */
-function datosRegistro(descripcion: string | null) {
-  const m = descripcion?.match(/^(.+?) \((.+?)\) · (\d+) habitaciones · (\d+) camas/)
-  if (!m) return null
-  return { clase: m[1], categoria: m[2], habitaciones: Number(m[3]), camas: Number(m[4]) }
-}
+/** Grupo para sugerir establecimientos parecidos. */
+const grupoDe = (type: string) => (TIPOS_HOSPEDAJE.includes(type) ? 'hospedaje' : type === 'RESTAURANTE' || type === 'MERCADO' ? 'comida' : 'otros')
 
 export default async function ProviderPage({ params }: PageProps<'/prestadores/[slug]'>) {
   const p = await getProvider((await params).slug)
@@ -54,13 +45,16 @@ export default async function ProviderPage({ params }: PageProps<'/prestadores/[
   const nombre = titulo(p.trade_name)
   const tipo = PROVIDER_TYPES[p.type as keyof typeof PROVIDER_TYPES] ?? p.type
   const esHospedaje = TIPOS_HOSPEDAJE.includes(p.type)
-  const registro = datosRegistro(p.description)
-  const estrellas = Number(registro?.categoria.match(/^(\d) Estrella/)?.[1] ?? 0)
+  const registro = leerRegistro(p.description)
+  const hosp = registro?.tipo === 'hospedaje' ? registro : null
+  const rest = registro?.tipo === 'restaurante' ? registro : null
+  const estrellas = hosp?.estrellas ?? 0
   const mincetur = p.description?.includes('MINCETUR')
   const distrito = p.district ? titulo(p.district) : null
 
   const propia = fotoDemoLocal(p.slug) ?? p.cover_image_url
-  const imagen = propia ?? imagenesHospedaje(todos).get(p.slug) ?? ILUSTRACION[p.type] ?? null
+  const imagenesIa = imagenesPrestadores(todos)
+  const imagen = propia ?? imagenesIa.get(p.slug) ?? null
   const esIa = !propia && !!imagen
 
   // Ubicación: punto exacto si existe; si no, los atractivos de su distrito (el registro no publica la dirección)
@@ -75,31 +69,45 @@ export default async function ProviderPage({ params }: PageProps<'/prestadores/[
         .filter((a) => normalizar(a.district) === normalizar(p.district) || (enCiudad && normalizar(a.district) === 'AYACUCHO'))
         .map((a) => ({ a, m: null as number | null }))
   const zona = enCiudad ? 'la ciudad de Huamanga' : distrito ? `el distrito de ${distrito}` : 'la zona'
+  const grupo = grupoDe(p.type)
   const vecinos = todos
-    .filter((o) => o.slug !== p.slug && TIPOS_HOSPEDAJE.includes(o.type) === esHospedaje && normalizar(o.district) === normalizar(p.district))
+    .filter((o) => o.slug !== p.slug && grupoDe(o.type) === grupo && normalizar(o.district) === normalizar(p.district))
     .slice(0, 3)
-  const imagenesVecinos = imagenesHospedaje(todos)
+  const tituloVecinos = grupo === 'hospedaje' ? 'Otros hospedajes' : grupo === 'comida' ? 'Otros lugares para comer' : 'Otros servicios'
 
-  const datos: [string, string][] = registro
+  const datos: [string, string][] = hosp
     ? [
-        ['Tipo', `${registro.clase}${estrellas ? ` ${estrellas} ★` : ''}`],
-        ['Categoría', registro.categoria],
-        ['Habitaciones', String(registro.habitaciones)],
-        ['Camas', String(registro.camas)],
+        ['Tipo', `${hosp.clase}${estrellas ? ` ${estrellas} ★` : ''}`],
+        ['Categoría', hosp.categoria],
+        ['Habitaciones', String(hosp.habitaciones)],
+        ['Camas', String(hosp.camas)],
         ['Distrito', distrito ?? 'Sin dato'],
       ]
-    : [
-        ['Tipo', tipo],
-        ['Distrito', distrito ?? 'Sin dato'],
-        ['Ubicación', origen ? 'Verificada en OpenStreetMap' : 'Sin publicar'],
-      ]
+    : rest
+      ? ([
+          ['Tipo', rest.clase],
+          ['Categoría', textoTenedores(rest.tenedores)],
+          rest.mesas != null && ['Mesas', String(rest.mesas)],
+          rest.sillas != null && ['Sillas', String(rest.sillas)],
+          ['Distrito', distrito ?? 'Sin dato'],
+        ].filter(Boolean) as [string, string][])
+      : [
+          ['Tipo', tipo],
+          ['Distrito', distrito ?? 'Sin dato'],
+          ['Ubicación', origen ? 'Verificada en OpenStreetMap' : 'Sin publicar'],
+        ]
   const enlaces = [
     ['Sitio web', p.website],
     ['Facebook', p.facebook],
     ['Instagram', p.instagram],
   ].filter(([, v]) => v) as [string, string][]
-  const busqueda = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${nombre}, ${distrito ?? ''} Ayacucho, Perú`)}`
-  const descripcion = p.description?.replace(/^.+? · \d+ camas\.\s*/, '').trim()
+  const busqueda = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([nombre, p.address, distrito, 'Ayacucho, Perú'].filter(Boolean).join(', '))}`
+  const descripcion = descripcionLibre(p.description)
+  const sobre = hosp
+    ? `${hosp.clase} ${hosp.categoria === 'Sin categoría' ? 'sin categoría asignada' : `de categoría ${hosp.categoria.toLowerCase()}`} en ${zona}, con ${hosp.habitaciones} habitaciones y ${hosp.camas} camas.`
+    : rest
+      ? `${rest.clase} de ${textoTenedores(rest.tenedores)} en ${zona}${rest.mesas && rest.sillas ? `, con ${rest.mesas} mesas y ${rest.sillas} sillas` : ''}.`
+      : descripcion || `${tipo} en ${zona}.`
 
   return (
     <article>
@@ -121,6 +129,7 @@ export default async function ProviderPage({ params }: PageProps<'/prestadores/[
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-brand-500 px-3 py-1 text-xs font-semibold">{tipo}</span>
             {mincetur && <span className="rounded-full bg-andes-600 px-3 py-1 text-xs font-semibold">✓ Registro MINCETUR</span>}
+            {rest && <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold ring-1 ring-white/40">{textoTenedores(rest.tenedores)}</span>}
           </div>
           <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold leading-tight sm:text-5xl">{nombre}</h1>
           {estrellas > 0 && <p className="mt-1 text-xl text-amber-300" aria-label={`${estrellas} estrellas`}>{'★'.repeat(estrellas)}</p>}
@@ -130,7 +139,7 @@ export default async function ProviderPage({ params }: PageProps<'/prestadores/[
             {origen ? (
               <a href={`https://www.google.com/maps/dir/?api=1&destination=${origen.lat},${origen.lng}`} target="_blank" rel="noopener noreferrer" className={esHospedaje ? 'btn border border-white/70 text-white hover:bg-white/10' : 'btn-primary'}>Cómo llegar ↗</a>
             ) : (
-              <a href={busqueda} target="_blank" rel="noopener noreferrer" className="btn border border-white/70 text-white hover:bg-white/10">Buscar en Google Maps ↗</a>
+              <a href={busqueda} target="_blank" rel="noopener noreferrer" className={esHospedaje ? 'btn border border-white/70 text-white hover:bg-white/10' : 'btn-primary'}>Buscar en Google Maps ↗</a>
             )}
             {p.website && <a href={p.website} target="_blank" rel="noopener noreferrer" className="btn border border-white/70 text-white hover:bg-white/10">Sitio web ↗</a>}
           </div>
@@ -153,11 +162,7 @@ export default async function ProviderPage({ params }: PageProps<'/prestadores/[
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 lg:grid-cols-[1fr_360px]">
         <div>
           <h2 className="font-display text-2xl font-semibold">Sobre el establecimiento</h2>
-          <p className="mt-3 text-lg leading-relaxed text-ink/90">
-            {registro
-              ? `${registro.clase} ${registro.categoria === 'Sin categoría' ? 'sin categoría asignada' : `de categoría ${registro.categoria.toLowerCase()}`} en ${zona}, con ${registro.habitaciones} habitaciones y ${registro.camas} camas.`
-              : descripcion || `${tipo} en ${zona}.`}
-          </p>
+          <p className="mt-3 text-lg leading-relaxed text-ink/90">{sobre}</p>
           {registro && descripcion && <p className="mt-3 text-ink/80">{descripcion}</p>}
 
           {(p.services || p.phone || p.email || enlaces.length > 0) && (
@@ -198,12 +203,24 @@ export default async function ProviderPage({ params }: PageProps<'/prestadores/[
             </section>
           )}
 
+          {p.type === 'RESTAURANTE' && (
+            <section className="mt-10 flex flex-col gap-4 rounded-2xl bg-crema p-6 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="font-display text-2xl font-semibold">¿Qué pedir en Ayacucho?</h2>
+                <p className="mt-1 text-sm text-muted">Puca picante, mondongo, cuy con qapchi, pachamanca y chicha de jora. Horarios, carta y precios: consúltalos con el establecimiento.</p>
+              </div>
+              <Link href="/gastronomia#platos" className="btn-primary shrink-0">Ver platos típicos</Link>
+            </section>
+          )}
+
           <section className="mt-10 rounded-2xl border border-line bg-white p-5 text-sm">
             <h2 className="font-display text-xl font-semibold">Origen de los datos</h2>
             <p className="mt-2 text-muted">
-              {mincetur
-                ? 'Datos tomados del Directorio Nacional de Prestadores de Servicios Turísticos Calificados del MINCETUR. El registro no publica la dirección exacta, las tarifas ni la disponibilidad: confírmalas con el establecimiento.'
-                : 'Ubicación tomada de OpenStreetMap. Horarios, carta y precios: confírmalos con el establecimiento.'}
+              {rest && mincetur
+                ? 'Nombre comercial, dirección, categoría y capacidad tomados del Directorio Nacional de Prestadores de Servicios Turísticos Calificados del MINCETUR. No publicamos datos del titular. Horarios, carta y precios: confírmalos con el establecimiento.'
+                : mincetur
+                  ? 'Datos tomados del Directorio Nacional de Prestadores de Servicios Turísticos Calificados del MINCETUR. El registro no publica la dirección exacta, las tarifas ni la disponibilidad: confírmalas con el establecimiento.'
+                  : 'Ubicación tomada de OpenStreetMap. Horarios, carta y precios: confírmalos con el establecimiento.'}
             </p>
           </section>
         </div>
@@ -234,7 +251,11 @@ export default async function ProviderPage({ params }: PageProps<'/prestadores/[
                   </>
                 ) : (
                   <>
-                    <p className="mt-1 text-sm text-muted">El registro no publica la ubicación exacta del establecimiento. El mapa muestra los atractivos de {zona}.</p>
+                    <p className="mt-1 text-sm text-muted">
+                      {p.address
+                        ? `Dirección registrada: ${p.address}. Aún no tenemos el punto exacto en el mapa, que muestra los atractivos de ${zona}.`
+                        : `El registro no publica la ubicación exacta del establecimiento. El mapa muestra los atractivos de ${zona}.`}
+                    </p>
                     <a href={busqueda} target="_blank" rel="noopener noreferrer" className="btn-secondary mt-3">Buscar el establecimiento en Google Maps ↗</a>
                   </>
                 )}
@@ -244,10 +265,11 @@ export default async function ProviderPage({ params }: PageProps<'/prestadores/[
 
           {vecinos.length > 0 && (
             <section className="rounded-2xl border border-line bg-white p-5">
-              <h2 className="font-display text-xl font-semibold">{esHospedaje ? 'Otros hospedajes' : 'Otros servicios'} en {enCiudad ? 'Huamanga' : distrito}</h2>
+              <h2 className="font-display text-xl font-semibold">{tituloVecinos} en {enCiudad ? 'Huamanga' : distrito}</h2>
               <ul className="mt-3 space-y-3">
                 {vecinos.map((o) => {
-                  const img = fotoDemoLocal(o.slug) ?? o.cover_image_url ?? imagenesVecinos.get(o.slug) ?? ILUSTRACION[o.type]
+                  const img = fotoDemoLocal(o.slug) ?? o.cover_image_url ?? imagenesIa.get(o.slug)
+                  const reg = leerRegistro(o.description)
                   return (
                     <li key={o.id}>
                       <Link href={`/prestadores/${o.slug}`} className="flex items-center gap-3 rounded-xl p-1 hover:bg-crema">
@@ -256,7 +278,7 @@ export default async function ProviderPage({ params }: PageProps<'/prestadores/[
                         </span>
                         <span className="text-sm">
                           <span className="block font-semibold leading-snug">{titulo(o.trade_name)}</span>
-                          <span className="text-xs text-muted">{PROVIDER_TYPES[o.type as keyof typeof PROVIDER_TYPES]}</span>
+                          <span className="text-xs text-muted">{reg ? resumenRegistro(reg) : PROVIDER_TYPES[o.type as keyof typeof PROVIDER_TYPES]}</span>
                         </span>
                       </Link>
                     </li>
