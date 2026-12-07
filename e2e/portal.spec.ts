@@ -14,7 +14,7 @@ test('la portada carga con el título y el menú principal', async ({ page }) =>
 test('el turista abre un atractivo y ve cómo llegar', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Qué visitar' }).click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Qué visitar' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Explora los destinos de Ayacucho' })).toBeVisible()
 
   const fichas = page.locator('main a[href^="/atractivos/"]')
   await expect(fichas.first()).toBeVisible()
@@ -22,7 +22,8 @@ test('el turista abre un atractivo y ve cómo llegar', async ({ page }) => {
 
   await expect(page).toHaveURL(/\/atractivos\/[a-z0-9-]+$/)
   await expect(page.getByRole('heading', { level: 1 })).not.toBeEmpty()
-  const comoLlegar = page.getByRole('link', { name: /Cómo llegar/ })
+  // Botón principal de la ficha (las tarjetas de "Cerca de…" tienen su propio "Cómo llegar ↗")
+  const comoLlegar = page.getByRole('link', { name: 'Cómo llegar', exact: true })
   await expect(comoLlegar).toHaveAttribute('href', /google\.com\/maps\/dir\//)
 })
 
@@ -37,17 +38,20 @@ test('Dónde dormir lista hospedajes del registro del MINCETUR', async ({ page }
   await expect(page.locator('main').getByText('(demo)')).toHaveCount(0)
 })
 
-test('el mapa turístico dibuja el mapa', async ({ page }) => {
+test('el mapa turístico dibuja el mapa, las provincias y la asistencia', async ({ page }) => {
   await page.goto('/mapa')
   await expect(page.getByRole('heading', { level: 1, name: 'Mapa turístico' })).toBeVisible()
   await expect(page.locator('.leaflet-container').first()).toBeVisible({ timeout: 15_000 })
+  await expect(page.getByRole('heading', { level: 2, name: /Las 11 provincias/ })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2, name: 'Asistencia y seguridad' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2, name: 'Matriz de altitud y recomendaciones climáticas' })).toBeVisible()
 })
 
-test('agenda de eventos y planificador cargan', async ({ page }) => {
+test('calendario de festividades y planificador cargan', async ({ page }) => {
   await page.goto('/eventos')
-  await expect(page.getByRole('heading', { level: 1, name: 'Agenda de eventos' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Calendario anual de festividades' })).toBeVisible()
   await page.goto('/planificador')
-  await expect(page.getByRole('heading', { level: 1, name: 'Planificador de itinerarios' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: /circuitos y corredores turísticos/ })).toBeVisible()
 })
 
 test('una ficha que no existe responde 404', async ({ page }) => {
