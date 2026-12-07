@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Ilustración de un retablo ayacuchano">
+  <rect width="800" height="500" fill="#faf2e9"/>
+  <g transform="translate(250 40)">
+    <path d="M0 120 L150 20 L300 120 Z" fill="#b91c1c"/>
+    <path d="M40 112 L150 44 L260 112 Z" fill="#eab308"/>
+    <rect x="0" y="120" width="300" height="320" rx="6" fill="#c2410c"/>
+    <rect x="20" y="140" width="260" height="130" rx="4" fill="#fde68a"/>
+    <rect x="20" y="290" width="260" height="130" rx="4" fill="#bbf7d0"/>
+    <g fill="#1d4ed8"><circle cx="70" cy="200" r="22"/><circle cx="150" cy="200" r="22"/><circle cx="230" cy="200" r="22"/></g>
+    <g fill="#7c2d12"><rect x="58" y="222" width="24" height="40" rx="6"/><rect x="138" y="222" width="24" height="40" rx="6"/><rect x="218" y="222" width="24" height="40" rx="6"/></g>
+    <g fill="#166534"><path d="M50 410 L80 330 L110 410 Z"/><path d="M190 410 L220 330 L250 410 Z"/></g>
+    <circle cx="150" cy="350" r="34" fill="#b91c1c"/>
+    <g fill="#eab308"><circle cx="40" cy="150" r="6"/><circle cx="260" cy="150" r="6"/><circle cx="40" cy="300" r="6"/><circle cx="260" cy="300" r="6"/></g>
+  </g>
+  <rect x="0" y="470" width="800" height="30" fill="#166534"/>
+</svg>
