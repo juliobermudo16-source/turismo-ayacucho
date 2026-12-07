@@ -11,9 +11,9 @@ const PLAZA_MAYOR = { lat: -13.1631, lng: -74.2236 }
 
 const EXPERIENCIAS = [
   { titulo: 'Historia y arqueología', texto: 'Wari, Vilcashuamán y el santuario de la Pampa de Ayacucho.', img: '/images/atractivos/wari-vegachayoq-moqo.jpg', credito: 'Foto: Wikimedia Commons' },
-  { titulo: 'Fe y arte religioso', texto: 'Catedral, templos coloniales y la devoción de Semana Santa.', img: '/images/ayacucho-libre/catedral-ayacucho-flickr.webp', credito: 'Foto: EduardoZambrano, CC BY-SA 2.0' },
-  { titulo: 'Naturaleza y paisajes', texto: 'Pampas de altura, cañones y reservas andinas.', img: '/images/atractivos/pampa-quinua-panoramica.jpg', credito: 'Foto: Wikimedia Commons' },
-  { titulo: 'Artesanía y tradición', texto: 'Retablos, tejidos y talleres del barrio de Santa Ana.', img: '/images/ilustraciones/artesania.svg', credito: 'Ilustración del proyecto' },
+  { titulo: 'Fe y arte religioso', texto: 'Catedral, templos coloniales y la devoción de Semana Santa.', img: '/images/ia-stitch/iglesia-interior.webp', credito: 'Imagen ilustrativa generada con IA (Google Stitch)' },
+  { titulo: 'Naturaleza y paisajes', texto: 'Las pozas turquesas de Millpu, cañones y reservas andinas.', img: '/images/ia-stitch/millpu.webp', credito: 'Imagen ilustrativa generada con IA (Google Stitch)' },
+  { titulo: 'Artesanía y tradición', texto: 'Retablos, tejidos y talleres del barrio de Santa Ana.', img: '/images/ia-stitch/taller-santa-ana.webp', credito: 'Imagen ilustrativa generada con IA (Google Stitch)' },
 ]
 
 const GALERIA_LIBRE = [
@@ -23,10 +23,11 @@ const GALERIA_LIBRE = [
   { src: '/images/ayacucho-libre/plazuela-santa-clara.webp', alt: 'Plazuela de Santa Clara', credito: 'Dominio público (Wikimedia Commons)', w: 1023, h: 559 },
 ]
 
+/** Imágenes ilustrativas generadas con IA en Stitch: no muestran al establecimiento. */
 const ILUSTRACION: Record<string, string> = {
-  HOTEL: '/images/ilustraciones/hotel.svg',
-  HOSTAL: '/images/ilustraciones/hostal.svg',
-  ALOJAMIENTO: '/images/ilustraciones/alojamiento.svg',
+  HOTEL: '/images/ia-stitch/hotel-patio.webp',
+  HOSTAL: '/images/ia-stitch/hotel-habitacion.webp',
+  ALOJAMIENTO: '/images/ia-stitch/ecolodge-quinua.webp',
 }
 
 const estrellas = (descripcion: string | null) => Number(descripcion?.match(/\((\d) Estrella/)?.[1] ?? 0)
@@ -174,8 +175,10 @@ export default async function HomePage() {
                 {h.cover_image_url ? (
                   <Image src={h.cover_image_url} alt={`Fotografía de ${h.trade_name}`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
                 ) : (
-                  // eslint-disable-next-line @next/next/no-img-element -- ilustración SVG local
-                  <img src={ILUSTRACION[h.type] ?? ILUSTRACION.HOTEL} alt="" className="h-full w-full object-cover" />
+                  <>
+                    <Image src={ILUSTRACION[h.type] ?? ILUSTRACION.HOTEL} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+                    <span className="absolute bottom-2 left-2 rounded bg-black/60 px-2 py-0.5 text-[11px] text-white">Imagen ilustrativa (IA)</span>
+                  </>
                 )}
               </div>
               <div className="p-5">

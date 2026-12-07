@@ -8,6 +8,7 @@ export function PlaceCard({
   text,
   image,
   badge,
+  imageNote,
 }: {
   href: string
   title: string
@@ -15,6 +16,8 @@ export function PlaceCard({
   text?: string | null
   image?: string | null
   badge?: string | null
+  /** Aviso sobre la imagen, p. ej. "Imagen ilustrativa (IA)". */
+  imageNote?: string | null
 }) {
   return (
     <Link href={href} className="group flex flex-col overflow-hidden rounded-xl border border-line bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand-100 hover:shadow-lg">
@@ -30,6 +33,7 @@ export function PlaceCard({
           </span>
         )}
         {badge && <span className="absolute left-3 top-3 rounded-full bg-brand-500 px-2.5 py-0.5 text-xs font-semibold text-white shadow">{badge}</span>}
+        {imageNote && <span className="absolute bottom-2 left-2 rounded bg-black/60 px-2 py-0.5 text-[11px] text-white">{imageNote}</span>}
       </div>
       <div className="flex flex-1 flex-col gap-1 p-4">
         <h3 className="font-semibold transition group-hover:text-brand-600">{title}</h3>
