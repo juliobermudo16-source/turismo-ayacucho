@@ -30,8 +30,8 @@ from (values
 
   ('natural', 'Mirador de Acuchimay', 'mirador-de-acuchimay',
    'Mirador en el cerro Acuchimay con vista panorámica de la ciudad de Huamanga.',
-   E'Punto de observación en el distrito de San Juan Bautista, al sur del centro de Huamanga.\n\nCoordenadas: OpenStreetMap.',
-   'San Juan Bautista', -13.17139, -74.22159, 'BAJA', null, null, null)
+   E'Mirador en el cerro Acuchimay, distrito de Carmen Alto, al sur del centro de Huamanga.\n\nCoordenadas: OpenStreetMap (punto cercano al límite con San Juan Bautista).',
+   'Carmen Alto', -13.17139, -74.22159, 'BAJA', null, null, null)
 ) as v(cat, name, slug, summary, description, district, lat, lng, difficulty, cover, credit, schedule)
 join public.categories c on c.scope = 'ATTRACTION' and c.slug = v.cat
 on conflict (slug) do nothing;
