@@ -24,11 +24,11 @@ const GROUPS: Record<string, { label: string; types: string[] }> = {
 
 const PRICE = ['', 'S/', 'S/ S/', 'S/ S/ S/', 'S/ S/ S/ S/']
 
-/** Ilustraciones originales (no son fotos de ningún establecimiento) para tarjetas sin foto. */
+/** Imágenes ilustrativas (IA, Stitch) o ilustraciones del proyecto: no muestran a ningún establecimiento. */
 const ILUSTRACION: Record<string, string> = {
-  HOTEL: '/images/ilustraciones/hotel.svg',
-  HOSTAL: '/images/ilustraciones/hostal.svg',
-  ALOJAMIENTO: '/images/ilustraciones/alojamiento.svg',
+  HOTEL: '/images/ia-stitch/hotel-patio.webp',
+  HOSTAL: '/images/ia-stitch/hotel-habitacion.webp',
+  ALOJAMIENTO: '/images/ia-stitch/ecolodge-quinua.webp',
   RESTAURANTE: '/images/ilustraciones/restaurante.svg',
 }
 
@@ -87,6 +87,7 @@ export default async function ProvidersPage({ searchParams }: PageProps<'/presta
             <PlaceCard key={p.id} href={`/prestadores/${p.slug}`} title={p.trade_name}
               subtitle={`${PROVIDER_TYPES[p.type as keyof typeof PROVIDER_TYPES]}${p.price_range ? ' · ' + PRICE[p.price_range] : ''}`}
               text={p.description} image={fotoDemoLocal(p.slug) ?? p.cover_image_url ?? ILUSTRACION[p.type] ?? null}
+              imageNote={!fotoDemoLocal(p.slug) && !p.cover_image_url && ILUSTRACION[p.type]?.endsWith('.webp') ? 'Imagen ilustrativa (IA)' : null}
               badge={PROVIDER_TYPES[p.type as keyof typeof PROVIDER_TYPES]} />
           ))}
         </div>
