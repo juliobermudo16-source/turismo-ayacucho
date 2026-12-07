@@ -10,10 +10,10 @@ export const revalidate = 300
 const PLAZA_MAYOR = { lat: -13.1631, lng: -74.2236 }
 
 const EXPERIENCIAS = [
-  { titulo: 'Historia y arqueología', texto: 'Wari, Vilcashuamán y el santuario de la Pampa de Ayacucho.', img: '/images/atractivos/wari-vegachayoq-moqo.jpg', credito: 'Foto: Wikimedia Commons' },
-  { titulo: 'Fe y arte religioso', texto: 'Catedral, templos coloniales y la devoción de Semana Santa.', img: '/images/ia-stitch/iglesia-interior.webp', credito: 'Imagen ilustrativa generada con IA (Google Stitch)' },
-  { titulo: 'Naturaleza y paisajes', texto: 'Las pozas turquesas de Millpu, cañones y reservas andinas.', img: '/images/ia-stitch/millpu.webp', credito: 'Imagen ilustrativa generada con IA (Google Stitch)' },
-  { titulo: 'Artesanía y tradición', texto: 'Retablos, tejidos y talleres del barrio de Santa Ana.', img: '/images/ia-stitch/taller-santa-ana.webp', credito: 'Imagen ilustrativa generada con IA (Google Stitch)' },
+  { grupo: 'historia', titulo: 'Historia y arqueología', texto: 'Wari, Vilcashuamán y el santuario de la Pampa de Ayacucho.', img: '/images/atractivos/wari-vegachayoq-moqo.jpg', credito: 'Foto: Wikimedia Commons' },
+  { grupo: 'fe-artesania', titulo: 'Fe y arte religioso', texto: 'Catedral, templos coloniales y la devoción de Semana Santa.', img: '/images/ia-stitch/iglesia-interior.webp', credito: 'Imagen ilustrativa generada con IA (Google Stitch)' },
+  { grupo: 'naturaleza', titulo: 'Naturaleza y paisajes', texto: 'Las pozas turquesas de Millpu, cañones y reservas andinas.', img: '/images/ia-stitch/millpu.webp', credito: 'Imagen ilustrativa generada con IA (Google Stitch)' },
+  { grupo: 'fe-artesania', titulo: 'Artesanía y tradición', texto: 'Retablos, tejidos y talleres del barrio de Santa Ana.', img: '/images/ia-stitch/taller-santa-ana.webp', credito: 'Imagen ilustrativa generada con IA (Google Stitch)' },
 ]
 
 const GALERIA_LIBRE = [
@@ -115,7 +115,7 @@ export default async function HomePage() {
         <Encabezado etiqueta="Experiencias auténticas" titulo="¿Qué te gustaría vivir?" texto="Explora Ayacucho según tus intereses: desde complejos arqueológicos hasta talleres familiares de arte popular." />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {EXPERIENCIAS.map((e) => (
-            <Link key={e.titulo} href="/atractivos" className="group overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+            <Link key={e.titulo} href={`/atractivos?grupo=${e.grupo}`} className="group overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
               <div className="relative h-44 overflow-hidden">
                 {e.img.endsWith('.svg') ? (
                   // eslint-disable-next-line @next/next/no-img-element -- ilustración SVG local
