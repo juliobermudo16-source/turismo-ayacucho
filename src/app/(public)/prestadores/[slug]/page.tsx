@@ -7,6 +7,7 @@ import Map from '@/components/map/Map'
 import { MapLinks } from '@/components/MapLinks'
 import { PROVIDER_TYPES } from '@/lib/domain'
 import { createPublicClient } from '@/lib/supabase/server'
+import { fotoDemoLocal } from '@/lib/demo-fotos'
 import { getProvider, providerLayer } from '@/lib/public-data'
 
 export const revalidate = 300
@@ -45,9 +46,12 @@ export default async function ProviderPage({ params }: PageProps<'/prestadores/[
       <nav className="text-sm text-muted"><Link href="/prestadores" className="hover:underline">Prestadores</Link> / {typeLabel}</nav>
       <h1 className="mt-2 text-4xl font-bold">{p.trade_name}</h1>
       <p className="mt-1 text-muted">{typeLabel} · {p.district}</p>
-      {p.cover_image_url && (
+      {(fotoDemoLocal(p.slug) ?? p.cover_image_url) && (
         <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-xl">
-          <Image src={p.cover_image_url} alt={p.trade_name} fill sizes="(max-width: 896px) 100vw, 896px" className="object-cover" />
+          <Image src={(fotoDemoLocal(p.slug) ?? p.cover_image_url)!} alt={p.trade_name} fill sizes="(max-width: 896px) 100vw, 896px" className="object-cover" />
+          {fotoDemoLocal(p.slug) && (
+            <span className="absolute bottom-2 right-2 rounded bg-black/60 px-2 py-0.5 text-xs text-white">Foto del establecimiento · demostración local</span>
+          )}
         </div>
       )}
       {p.description && <p className="mt-6 whitespace-pre-line">{p.description}</p>}

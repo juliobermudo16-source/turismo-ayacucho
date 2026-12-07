@@ -45,10 +45,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Resultados de pruebas E2E y de carga
+# Fotos de demostración local (no se suben: pueden tener derechos de terceros)
+/public/demo-local/
+
+# Configuración local de conectores (puede tener claves) y resultados de pruebas
+.mcp.json
 /playwright-report/
 /test-results/
 /load/k6/resultados/*.json
-
-.mcp.json
-

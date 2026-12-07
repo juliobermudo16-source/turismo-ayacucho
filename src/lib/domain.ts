@@ -11,6 +11,7 @@ export const PROVIDER_TYPES = {
   HOSTAL: 'Hostal',
   ALOJAMIENTO: 'Alojamiento',
   RESTAURANTE: 'Restaurante',
+  MERCADO: 'Mercado',
   AGENCIA: 'Agencia de viajes',
   GUIA: 'Guía de turismo',
   TRANSPORTE: 'Transporte',

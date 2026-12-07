@@ -11,11 +11,13 @@
   --color-ink: #1c1917;
   --color-muted: #57534e;
   --color-line: #e7e5e4;
-  --color-paper: #fafaf9;
+  --color-paper: #fff8f1;
+  --color-crema: #faf2e9;
   --color-inca-rojo: #b91c1c;
   --color-inca-oro: #eab308;
   --color-cielo: #1d4ed8;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
 }
 
 /* Franja de colores andinos */

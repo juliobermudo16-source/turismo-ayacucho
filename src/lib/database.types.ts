@@ -16,6 +16,8 @@ export type Database = {
           longitude: number; name: string; prices: string | null; published_at: string | null; schedule: string | null
           services: string | null; slug: string; status: string; summary: string | null; updated_at: string
           updated_by: string | null; video_url: string | null
+          province: string | null; altitude_m: number | null; road_km: number | null; road_minutes: number | null
+          best_season: string | null; visit_duration: string | null; featured: boolean; gallery: Json
         }
         Insert: {
           accessibility?: string | null; address?: string | null; category_id: number; conservation?: string | null
@@ -48,6 +50,7 @@ export type Database = {
           description: string | null; ends_at: string | null; id: string; latitude: number | null; location: unknown
           longitude: number | null; organizer: string | null; program: string | null; slug: string; starts_at: string
           status: string; title: string; updated_at: string; updated_by: string | null; venue: string | null
+          province: string | null
         }
         Insert: {
           category: string; cover_image_url?: string | null; deleted_at?: string | null; description?: string | null
@@ -85,6 +88,21 @@ export type Database = {
           pernoctaciones_extranjeros?: number | null; pernoctaciones_nacionales?: number | null; plazas_ofertadas?: number | null
         }
         Update: Partial<Database['public']['Tables']['estadisticas_hospedaje']['Insert']>
+        Relationships: []
+      }
+      routes: {
+        Row: {
+          attraction_slugs: string[]; best_season: string | null; created_at: string; difficulty: string | null
+          duration: string; id: number; itinerary: string; max_altitude_m: number | null; name: string
+          provinces: string; slug: string; sort: number; status: string; summary: string; updated_at: string
+          referencial: boolean
+        }
+        Insert: {
+          attraction_slugs?: string[]; best_season?: string | null; difficulty?: string | null; duration: string
+          itinerary: string; max_altitude_m?: number | null; name: string; provinces: string; slug: string
+          sort?: number; status?: string; summary: string
+        }
+        Update: Partial<Database['public']['Tables']['routes']['Insert']>
         Relationships: []
       }
       permissions: {
