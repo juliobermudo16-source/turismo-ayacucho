@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Map from '@/components/map/Map'
 import { PlaceCard } from '@/components/PlaceCard'
 import { PROVIDER_TYPES } from '@/lib/domain'
+import { fotoDemoLocal } from '@/lib/demo-fotos'
 import { listProviders, providerLayer } from '@/lib/public-data'
 
 export const metadata: Metadata = {
@@ -22,6 +23,14 @@ const GROUPS: Record<string, { label: string; types: string[] }> = {
 }
 
 const PRICE = ['', 'S/', 'S/ S/', 'S/ S/ S/', 'S/ S/ S/ S/']
+
+/** Ilustraciones originales (no son fotos de ningún establecimiento) para tarjetas sin foto. */
+const ILUSTRACION: Record<string, string> = {
+  HOTEL: '/images/ilustraciones/hotel.svg',
+  HOSTAL: '/images/ilustraciones/hostal.svg',
+  ALOJAMIENTO: '/images/ilustraciones/alojamiento.svg',
+  RESTAURANTE: '/images/ilustraciones/restaurante.svg',
+}
 
 export default async function ProvidersPage({ searchParams }: PageProps<'/prestadores'>) {
   const sp = await searchParams
@@ -77,7 +86,8 @@ export default async function ProvidersPage({ searchParams }: PageProps<'/presta
           {items.map((p) => (
             <PlaceCard key={p.id} href={`/prestadores/${p.slug}`} title={p.trade_name}
               subtitle={`${PROVIDER_TYPES[p.type as keyof typeof PROVIDER_TYPES]}${p.price_range ? ' · ' + PRICE[p.price_range] : ''}`}
-              text={p.description} image={p.cover_image_url} />
+              text={p.description} image={fotoDemoLocal(p.slug) ?? p.cover_image_url ?? ILUSTRACION[p.type] ?? null}
+              badge={PROVIDER_TYPES[p.type as keyof typeof PROVIDER_TYPES]} />
           ))}
         </div>
       )}
