@@ -1,5 +1,6 @@
 import 'server-only'
 import { createPublicClient } from '@/lib/supabase/server'
+import { formatearFechaEvento } from '@/lib/calendario'
 import type { MapPoint } from '@/components/map/layers'
 import { EVENT_CATEGORIES, PROVIDER_TYPES } from '@/lib/domain'
 
@@ -137,7 +138,7 @@ export async function resumenVisitantes() {
   }
 }
 
+/** Fecha del evento; los de "todo el día" se muestran sin hora (ver lib/calendario). */
 export function formatDateRange(starts: string, ends: string | null): string {
-  const fmt = new Intl.DateTimeFormat('es-PE', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Lima' })
-  return ends ? `${fmt.format(new Date(starts))} — ${fmt.format(new Date(ends))}` : fmt.format(new Date(starts))
+  return formatearFechaEvento(starts, ends)
 }

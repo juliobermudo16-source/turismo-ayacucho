@@ -12,19 +12,28 @@ Todo el contenido real de atractivos proviene de las fuentes listadas. Si un dat
 | Catedral Basílica de Santa María | Categoría *Ayacucho Cathedral* de Wikimedia Commons: `13°09′38.16″S 74°13′28.92″W`. Ubicada en la Plaza de Armas. Construcción iniciada en 1632 por el obispo Francisco Verdugo y consagrada en 1672 por Cristóbal de Castilla y Zamora (Wikipedia es). Patrimonio Histórico Cultural desde 1972 (búsqueda, Mapcarta). | Ídem | Johnattan Rupire (Txolo), *Catedral de Huamanga.jpg*, CC BY-SA 4.0 |
 | Complejo Arqueológico Wari | Coordenadas `13°03′41″S 74°11′39″O` indicadas por el titular del proyecto (fuente de búsqueda: pendiente de anotar). Coinciden con "≈11 km al NE de Ayacucho" (Wikipedia en). | Wikipedia (es), artículo *Wari (cultura)*: fechas y ubicación del complejo | Rodrigo Alomía Díaz (Rodrigoalomia), *Complejo Arqueológico Wari.jpg* (Vegachayoq Moqo), CC BY-SA 4.0 |
 
-## Atractivos en borrador (pendientes de verificación)
+### Agregados en diciembre de 2026 (migración `20261207120000_mas_atractivos.sql`)
 
-| Atractivo | Motivo |
-|---|---|
-| Barrio de Santa Ana | Sin foto ni coordenadas verificadas. Wikipedia (es) lo describe como antiguo centro (Plaza Mayor Santa Ana) y lo asocia con la filigrana. |
+Coordenadas consultadas en OpenStreetMap (Nominatim) y contrastadas con la fuente indicada.
+
+| Atractivo | Coordenadas | Descripción | Imagen (licencia) |
+|---|---|---|---|
+| Aguas Turquesas de Millpu | `-13.7503, -74.13188` (OSM: Huancaraylla, Víctor Fajardo) | Ordenanza Regional N.° 004-2026-GRA/CR; Agencia Andina | Imagen ilustrativa generada con IA (Google Stitch), rotulada como tal |
+| Cueva de Pikimachay | `-13.03862, -74.22838` (OSM); Wikipedia: 13°02′27″S 74°13′27″W | Ministerio de Cultura (vía Andina): Pacaycasa, Patrimonio Cultural de la Nación; Boletín de Arqueología PUCP | Johnattan Rupire, *Pikimachay drone 24 1.jpg*, CC BY-SA 4.0 |
+| Reserva Nacional Pampa Galeras Bárbara D'Achille | `-14.70219, -74.36632` (OSM); KBA: −14.69, −74.376 | Plan Maestro 2015-2019 (SINIA - MINAM) | Abel Pardo López, *Pampa Galeras 01.jpg*, CC BY 2.0 |
+| Museo Histórico Regional Hipólito Unanue | `-13.14745, -74.22305` (OSM) | Ministerio de Cultura, *Rutas interregionales de museos*: Av. Independencia N.° 502, martes a domingo 9:00–17:00 | Sin imagen (no hay foto libre del edificio) |
+| Mirador de Acuchimay | `-13.17139, -74.22159` (OSM, cerca del límite con San Juan Bautista) | Distrito de Carmen Alto según varias fuentes turísticas; OSM lo ubica en San Juan Bautista | Fer121, *Mirador del Cerro Acuchimay.jpg*, CC BY-SA 3.0 |
+| Barrio de Santa Ana | `-13.16936, -74.23227` (OSM: Centro Poblado Barrio de Santa Ana) | Wikipedia (es): antiguo centro, artesanía | Imagen ilustrativa generada con IA (Google Stitch), rotulada como tal |
+
+## Imágenes generadas con IA (Google Stitch)
+
+Las imágenes de `public/images/ia-stitch/` se generaron en el proyecto de Stitch "Turismo Ayacucho - juliosis.lat". No son fotografías de los lugares: en el portal siempre se muestran con el rótulo "Imagen ilustrativa generada con IA". Se usan en la portada, en hoteles sin foto propia y en atractivos sin foto libre disponible.
 
 ## Datos de demostración (no reales)
 
-Estos registros son ficticios y están marcados como "(demo)" en la base de datos y en la interfaz:
-
-- Prestadores: Hotel Demo Huamanga, Hostal Demo Portales, Restaurante Demo Puca Picante, Agencia Demo Wari Tours, Taller Demo Santa Ana, Guía Demo Independiente.
-- Eventos: Feria Artesanal Demo, Festival Gastronómico Demo.
-- Estadísticas de visitantes (2026): cifras de ejemplo. Reemplazar con datos oficiales (MINCETUR, INEI o la Dirección Regional de Comercio Exterior y Turismo) antes de usarlas.
+- Prestadores "(demo)": ocultos con borrado lógico desde diciembre de 2026. Los hospedajes publicados son 27 empresas del Directorio Nacional de Prestadores de Servicios Turísticos Calificados (MINCETUR), sin datos personales.
+- Eventos: Feria Artesanal Demo y Festival Gastronómico Demo (siguen marcados como "(demo)").
+- Las estadísticas de visitantes ya no son de ejemplo: son cifras de la DIRCETUR Ayacucho y el MINCETUR.
 
 ## Cómo se atribuyen las imágenes
 
