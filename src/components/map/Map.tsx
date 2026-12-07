@@ -1,12 +1,24 @@
 'use client'
 
 import dynamic from 'next/dynamic'
+import type { ComponentProps } from 'react'
+import type LeafletMapType from './LeafletMap'
 
 // Leaflet usa `window`: se carga solo en el navegador.
-const Map = dynamic(() => import('./LeafletMap'), {
+const LeafletMap = dynamic(() => import('./LeafletMap'), {
   ssr: false,
-  loading: () => <div className="flex h-[420px] items-center justify-center rounded-lg bg-stone-200 text-muted">Cargando mapa…</div>,
+  loading: () => <div className="flex h-full items-center justify-center rounded-[inherit] bg-crema text-sm text-muted">Cargando mapa…</div>,
 })
 
-export default Map
+type Props = ComponentProps<typeof LeafletMapType>
+
+/** Reserva la altura del mapa mientras carga, para que la página no salte. */
+export default function Map(props: Props) {
+  return (
+    <div style={{ minHeight: props.height ?? 420 }} className="grid rounded-[inherit]">
+      <LeafletMap {...props} />
+    </div>
+  )
+}
+
 export type { MapPoint } from './layers'

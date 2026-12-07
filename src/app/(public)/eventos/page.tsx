@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { enlaceGoogleCalendar } from '@/lib/calendario'
+import { BloqueFecha } from '@/components/BloqueFecha'
 import { claveMes, construirMes, DIAS_SEMANA, fechaLima, leerMes, mesVecino, NOMBRES_MES, rangoMes } from '@/lib/calendario-mes'
 import { EVENT_CATEGORIES } from '@/lib/domain'
 import { formatDateRange, listEvents, listEventsBetween } from '@/lib/public-data'
@@ -26,21 +27,6 @@ const COLOR: Record<string, string> = {
   CULTURA: 'bg-andes-600 text-white',
   FESTIVAL: 'bg-amber-200 text-amber-900',
   FERIA: 'bg-green-100 text-green-900',
-}
-const MES_CORTO = (iso: string) => NOMBRES_MES[Number(fechaLima(iso).slice(5, 7)) - 1].slice(0, 3)
-const DIA = (iso: string) => Number(fechaLima(iso).slice(8))
-
-function BloqueFecha({ inicio, fin, grande = false }: { inicio: string; fin: string | null; grande?: boolean }) {
-  const mismoDia = !fin || fechaLima(inicio) === fechaLima(fin)
-  const mismoMes = fin && fechaLima(inicio).slice(0, 7) === fechaLima(fin).slice(0, 7)
-  return (
-    <span className={`flex shrink-0 flex-col items-center justify-center rounded-xl bg-brand-500 text-white ${grande ? 'h-24 w-24' : 'h-16 min-w-16 px-2'}`}>
-      <span className="text-xs uppercase">{MES_CORTO(inicio)}{!mismoDia && !mismoMes && `–${MES_CORTO(fin!)}`}</span>
-      <span className={`font-display font-semibold leading-none ${grande ? 'text-4xl' : 'text-2xl'}`}>
-        {DIA(inicio)}{!mismoDia && `–${DIA(fin!)}`}
-      </span>
-    </span>
-  )
 }
 
 export default async function EventsPage({ searchParams }: PageProps<'/eventos'>) {

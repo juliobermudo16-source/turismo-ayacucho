@@ -37,7 +37,7 @@ export default async function MapPage() {
       </section>
 
       <div className="mx-auto max-w-6xl px-4 py-10">
-        <Suspense fallback={<div className="h-[560px] rounded-2xl bg-stone-200" />}>
+        <Suspense fallback={<div className="h-[700px] rounded-2xl bg-crema" />}>
           <MapExplorer points={points} />
         </Suspense>
       </div>

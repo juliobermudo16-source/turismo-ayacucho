@@ -135,7 +135,7 @@ export default async function AttractionsPage({ searchParams }: PageProps<'/atra
         {items.length === 0 ? (
           <p className="rounded-2xl border border-line bg-white p-8 text-center text-muted">No hay destinos con esos filtros. <Link href="/atractivos" className="font-semibold text-brand-600 hover:underline">Ver todos</Link></p>
         ) : view === 'mapa' ? (
-          <Map points={items.map((a) => ({ id: a.id, lat: a.latitude, lng: a.longitude, title: a.name, subtitle: a.categories?.name, href: `/atractivos/${a.slug}`, layer: 'ATRACTIVO' }))} height={560} />
+          <Map points={items.map((a) => ({ id: a.id, lat: a.latitude, lng: a.longitude, title: a.name, subtitle: a.categories?.name, href: `/atractivos/${a.slug}`, layer: 'ATRACTIVO', image: a.cover_image_url }))} height={560} cluster titulo="Destinos de Ayacucho" />
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((a) => <AttractionCard key={a.id} a={a} />)}
