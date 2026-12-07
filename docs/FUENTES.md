@@ -62,6 +62,17 @@ Datos de viaje de los 23 atractivos:
 - Mercado Nery García Zárate (`-13.14956, -74.23007`) y restaurante Sukre (`-13.16045, -74.22644`): ubicación de OpenStreetMap. No se publican precios, horarios ni cartas sin verificar.
 - El módulo `/reservas` es una **demostración**: no envía la solicitud, no pide datos personales y no muestra tarifas.
 
+### Mapas
+
+- **Fondos** (`src/components/map/LeafletMap.tsx`), ambos sin clave de API ni cuenta de facturación y con su atribución visible en el mapa:
+  - *Mapa*: teselas estándar de OpenStreetMap (© colaboradores de OpenStreetMap, ODbL), según la [política de uso de teselas](https://operations.osmfoundation.org/policies/tiles/).
+  - *Relieve*: [OpenTopoMap](https://opentopomap.org) (estilo CC BY-SA; datos de OpenStreetMap y del modelo de terreno SRTM). Es el fondo inicial cuando todos los puntos quedan a más de 8 km de Huamanga, donde el mapa de calles casi no tiene detalle.
+  - Se descartó CARTO: sus teselas públicas ahora exigen una clave.
+- **Marcadores**: iconos SVG propios (`src/components/map/layers.ts`). Los lugares cercanos se agrupan con [Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster) mediante `react-leaflet-cluster` (ambos con licencia MIT).
+- **Hospedajes sin ubicación**: el registro del MINCETUR no publica la dirección. Su ficha no inventa un punto: muestra los atractivos de su distrito (o de la ciudad de Huamanga) y un enlace de búsqueda en Google Maps.
+- **Eventos en varias localidades** ("Lucanas y Sucre", "Diversas provincias"): el punto es una referencia y la ficha lo indica.
+- **Foto de la portada de un evento**: si el evento no tiene foto propia, se usa la del atractivo que está a menos de 3 km del lugar, con su crédito ("Imagen del lugar: …"). Si no hay ninguno tan cerca, la portada va sin foto.
+
 ## Imágenes generadas con IA (Google Stitch)
 
 Las imágenes de `public/images/ia-stitch/` se generaron en el proyecto de Stitch "Turismo Ayacucho - juliosis.lat". No son fotografías de los lugares ni de los establecimientos: en el portal siempre se muestran con el rótulo "Imagen ilustrativa (IA)". Se usan en la portada, en atractivos sin foto libre disponible, en hospedajes, restaurantes y mercados sin foto propia, y en la página de gastronomía.

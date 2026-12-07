@@ -198,7 +198,17 @@ export default async function AttractionPage({ params }: PageProps<'/atractivos/
         {/* Lateral */}
         <aside className="space-y-6">
           <section className="overflow-hidden rounded-2xl border border-line bg-white">
-            <Map points={[{ id: a.id, lat: a.latitude, lng: a.longitude, title: a.name, layer: 'ATRACTIVO' }]} height={220} />
+            <Map
+              height={260}
+              titulo={`Ubicación de ${a.name}`}
+              points={[
+                { id: a.id, lat: a.latitude, lng: a.longitude, title: a.name, subtitle: a.categories?.name, layer: 'ATRACTIVO', image: a.cover_image_url },
+                ...cercanos.filter(({ m }) => m < 15_000).map(({ o, m }) => ({
+                  id: o.id, lat: o.latitude, lng: o.longitude, title: o.name, subtitle: `A ${formatDistance(m)} · ${o.categories?.name ?? ''}`,
+                  href: `/atractivos/${o.slug}`, layer: 'ATRACTIVO', image: o.cover_image_url, secundario: true,
+                })),
+              ]}
+            />
             <div className="p-5">
               <h2 className="font-display text-xl font-semibold">Cómo llegar</h2>
               <p className="mt-1 text-sm text-muted">

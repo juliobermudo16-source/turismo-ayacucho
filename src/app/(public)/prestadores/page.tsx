@@ -108,7 +108,7 @@ export default async function ProvidersPage({ searchParams }: PageProps<'/presta
 
         {view === 'mapa' ? (
           <>
-            <Map height={520} points={items.filter((p) => p.latitude != null).map((p) => ({
+            <Map height={520} cluster titulo="Directorio de prestadores" points={items.filter((p) => p.latitude != null).map((p) => ({
               id: p.id, lat: p.latitude!, lng: p.longitude!, title: p.trade_name,
               subtitle: PROVIDER_TYPES[p.type as keyof typeof PROVIDER_TYPES], href: `/prestadores/${p.slug}`, layer: providerLayer(p.type),
             }))} />

@@ -129,7 +129,7 @@ export async function getMapPoints(): Promise<MapPoint[]> {
   const [attractions, providers, events] = await Promise.all([listAttractions(), listProviders(), listEvents({ upcomingOnly: true })])
   return [
     ...attractions.map((a) => ({
-      id: a.id, lat: a.latitude, lng: a.longitude, title: a.name, subtitle: a.categories?.name, href: `/atractivos/${a.slug}`, layer: 'ATRACTIVO',
+      id: a.id, lat: a.latitude, lng: a.longitude, title: a.name, subtitle: a.categories?.name, href: `/atractivos/${a.slug}`, layer: 'ATRACTIVO', image: a.cover_image_url,
     })),
     ...providers
       .filter((p) => p.latitude != null && p.longitude != null)

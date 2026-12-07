@@ -12,7 +12,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: https://${supabaseHost} https://*.tile.openstreetmap.org`,
+  `img-src 'self' data: blob: https://${supabaseHost} https://*.tile.openstreetmap.org https://*.tile.opentopomap.org`,
   "font-src 'self'",
   `connect-src 'self' https://${supabaseHost} wss://${supabaseHost}`,
   "frame-src https://www.youtube-nocookie.com https://www.youtube.com",
