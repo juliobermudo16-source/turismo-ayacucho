@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Turismo Ayacucho | Portal Turístico Oficial</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed": "#ffdbd0",
+            "secondary": "#1f6c3a",
+            "surface-bright": "#fff8f1",
+            "background": "#fff8f1",
+            "on-tertiary-fixed": "#2a1700",
+            "on-error-container": "#93000a",
+            "surface-container-low": "#faf2e9",
+            "primary-fixed-dim": "#ffb59d",
+            "on-tertiary-container": "#ffeedd",
+            "inverse-primary": "#ffb59d",
+            "surface-tint": "#ac3400",
+            "on-primary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "outline": "#8d7168",
+            "inverse-surface": "#33302a",
+            "outline-variant": "#e1bfb5",
+            "on-background": "#1e1b15",
+            "tertiary": "#784b00",
+            "on-surface-variant": "#59413a",
+            "on-secondary-fixed": "#00210b",
+            "error": "#ba1a1a",
+            "surface-variant": "#e9e1d8",
+            "tertiary-fixed": "#ffddb8",
+            "surface-container-highest": "#e9e1d8",
+            "surface": "#fff8f1",
+            "on-primary-fixed-variant": "#832600",
+            "secondary-fixed": "#a6f4b5",
+            "secondary-container": "#a4f1b2",
+            "on-primary-fixed": "#390c00",
+            "on-primary-container": "#ffece7",
+            "surface-dim": "#e0d9cf",
+            "primary": "#9b2f00",
+            "primary-container": "#c2410c",
+            "on-surface": "#1e1b15",
+            "on-tertiary-fixed-variant": "#653e00",
+            "on-error": "#ffffff",
+            "tertiary-container": "#996100",
+            "surface-container": "#f5ede3",
+            "secondary-fixed-dim": "#8bd79b",
+            "on-secondary-fixed-variant": "#005226",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#24703e",
+            "error-container": "#ffdad6",
+            "inverse-on-surface": "#f7f0e6",
+            "surface-container-high": "#efe7dd"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "2rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xl": "4rem",
+            "margin": "1.5rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "display-lg-mobile": ["Playfair Display"],
+            "headline-sm": ["Playfair Display"],
+            "body-sm": ["Work Sans"],
+            "headline-lg": ["Playfair Display"],
+            "headline-md": ["Playfair Display"],
+            "body-lg": ["Work Sans"],
+            "body-md": ["Work Sans"],
+            "display-lg": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "label-md": ["Work Sans"],
+            "label-sm": ["Work Sans"],
+            "label-lg": ["Work Sans"]
+          },
+          "fontSize": {
+            "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .ambient-shadow {
+      box-shadow: 0 12px 32px -4px rgba(30, 27, 21, 0.06), 0 4px 12px -2px rgba(30, 27, 21, 0.03);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- 1. Encabezado Fijo + Franja Textil Andina -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface-container-low/95 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center px-6 md:px-8 max-w-7xl mx-auto h-18 py-4">
+<!-- Logo -->
+<a class="font-headline-sm text-headline-sm font-bold tracking-tight text-primary flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary-container" data-icon="temple_hindu">temple_hindu</span>
+<span>Turismo Ayacucho</span>
+</a>
+<!-- Navegación Desktop -->
+<nav class="hidden lg:flex items-center gap-7">
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-200" href="#visitar">Qué visitar</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-200" href="#dormir">Dónde dormir</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-200" href="#comer">Dónde comer</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-200" href="#eventos">Eventos</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-200" href="#mapa">Mapa</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-200" href="#planificador">Planificador</a>
+</nav>
+<!-- Idioma + Menú Móvil -->
+<div class="flex items-center gap-3">
+<button class="font-label-lg text-label-lg text-primary border border-outline-variant/60 bg-surface-container-lowest px-3 py-1.5 rounded-lg hover:bg-primary-fixed/40 transition-colors duration-200 active:scale-95" type="button">
+          ES/EN
+        </button>
+<button aria-label="Abrir menú" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</div>
+<!-- Menú Móvil Desplegable -->
+<div class="hidden lg:hidden bg-surface-container-low px-6 pb-5 pt-2 space-y-3 shadow-md" id="mobile-menu">
+<a class="block font-label-lg text-label-lg text-on-surface-variant hover:text-primary py-1" href="#visitar">Qué visitar</a>
+<a class="block font-label-lg text-label-lg text-on-surface-variant hover:text-primary py-1" href="#dormir">Dónde dormir</a>
+<a class="block font-label-lg text-label-lg text-on-surface-variant hover:text-primary py-1" href="#comer">Dónde comer</a>
+<a class="block font-label-lg text-label-lg text-on-surface-variant hover:text-primary py-1" href="#eventos">Eventos</a>
+<a class="block font-label-lg text-label-lg text-on-surface-variant hover:text-primary py-1" href="#mapa">Mapa</a>
+<a class="block font-label-lg text-label-lg text-on-surface-variant hover:text-primary py-1" href="#planificador">Planificador</a>
+</div>
+<!-- Franja Fina Textil Andina (Rojo, Amarillo, Verde, Azul) -->
+<div class="w-full h-[3px] flex">
+<div class="w-1/4 h-full bg-error"></div>
+<div class="w-1/4 h-full bg-tertiary-fixed-dim"></div>
+<div class="w-1/4 h-full bg-secondary"></div>
+<div class="w-1/4 h-full bg-on-secondary-fixed-variant"></div>
+</div>
+</header>
+<main>
+<!-- 2. Hero a Pantalla Completa -->
+<section class="relative min-h-screen w-full flex items-center justify-center pt-20 pb-16 overflow-hidden">
+<!-- Fotografía Panorámica -->
+<img class="absolute inset-0 w-full h-full object-cover object-center" data-alt="Panoramic editorial photograph of the Plaza Mayor de Huamanga in Ayacucho, Peru at golden hour sunset. Colonial stone arches, historic whitewashed facades, and the twin-towered cathedral glow under warm amber and terracotta sunlight against deep Andean mountain silhouettes. Serene, culturally rich atmosphere with warm cream and terracotta tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBQ5wRkXVjmrAz27X9hOXWOeKHjZF_Z50PywN_71BF9AMz_dd38y6dXc0gNCURoHwaapcZsbXsxch_XOYaedQYrsiFZRDE2LWFIL_tSAvN0xZsVlvkTff74uZMtpawHtsyYN4rIp49olOeZ7Q-9bMjd4uNrpLWOYPzdmICazCBNvSddZcRwt7TSXTwQd2wOKwZRcnKv3tGlN4L6iY-oGhPzIf9fBV3z3_ZducSroJWylAEzo1QmSluybRA0SvvHA"/>
+<!-- Capa oscura degradada para legibilidad -->
+<div class="absolute inset-0 bg-gradient-to-b from-on-background/65 via-on-background/45 to-on-background/80"></div>
+<!-- Contenido Central del Hero -->
+<div class="relative z-10 max-w-5xl mx-auto px-6 md:px-8 text-center text-on-primary">
+<span class="inline-block font-label-md text-label-md uppercase tracking-widest text-tertiary-fixed bg-on-background/40 backdrop-blur-sm px-4 py-1.5 rounded-full mb-6 border border-tertiary-fixed/30">
+          Portal Oficial · Región Ayacucho
+        </span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-primary mb-6 drop-shadow-sm">
+          Historia viva, arte popular y paisajes andinos
+        </h1>
+<p class="font-body-lg text-body-lg text-inverse-on-surface/90 max-w-2xl mx-auto mb-10">
+          Descubre la capital de la artesanía peruana, santuarios milenarios, iglesias coloniales y valles de altura en el corazón de los Andes.
+        </p>
+<!-- Buscador Grande -->
+<div class="max-w-2xl mx-auto mb-8">
+<form class="flex items-center bg-surface-container-lowest rounded-xl p-2 shadow-lg border border-outline-variant/40 focus-within:ring-2 focus-within:ring-primary-container">
+<span class="material-symbols-outlined text-on-surface-variant pl-3 pr-2" data-icon="search">search</span>
+<input class="w-full bg-transparent border-0 text-on-surface placeholder:text-on-surface-variant/70 font-body-md text-body-md focus:ring-0 py-2.5" placeholder="¿Qué quieres descubrir en Ayacucho?" type="text"/>
+<button class="bg-primary-container hover:bg-primary text-on-primary-container font-label-lg text-label-lg px-6 py-3 rounded-lg transition-colors duration-200 shrink-0" type="submit">
+              Buscar
+            </button>
+</form>
+</div>
+<!-- Tres Botones de Acción -->
+<div class="flex flex-wrap items-center justify-center gap-4">
+<a class="bg-primary-container hover:bg-primary text-on-primary-container font-label-lg text-label-lg px-6 py-3 rounded-lg transition-all duration-200 active:scale-95 flex items-center gap-2 shadow-md" href="#visitar">
+<span class="material-symbols-outlined text-[20px]" data-icon="explore">explore</span>
+<span>Qué visitar</span>
+</a>
+<a class="bg-surface-container-lowest/95 hover:bg-surface-container-lowest text-on-surface font-label-lg text-label-lg px-6 py-3 rounded-lg transition-all duration-200 active:scale-95 flex items-center gap-2 shadow-md" href="#mapa">
+<span class="material-symbols-outlined text-[20px] text-secondary" data-icon="map">map</span>
+<span>Ver mapa</span>
+</a>
+<a class="bg-on-background/50 hover:bg-on-background/70 backdrop-blur-sm text-on-primary border border-on-primary/40 font-label-lg text-label-lg px-6 py-3 rounded-lg transition-all duration-200 active:scale-95 flex items-center gap-2" href="#planificador">
+<span class="material-symbols-outlined text-[20px]" data-icon="calendar_month">calendar_month</span>
+<span>Planificar viaje</span>
+</a>
+</div>
+</div>
+<!-- Crédito de foto discreto en esquina inferior izquierda -->
+<div class="absolute bottom-5 left-6 z-10">
+<p class="font-label-sm text-label-sm text-inverse-on-surface/75 bg-on-background/40 backdrop-blur-sm px-3 py-1 rounded-md">
+          Foto: Plaza Mayor de Huamanga · Archivo DIRCETUR Ayacucho
+        </p>
+</div>
+</section>
+<!-- 3. Franja de Cifras Oficiales -->
+<section class="py-12 bg-surface-container-low border-b border-outline-variant/30">
+<div class="max-w-7xl mx-auto px-6 md:px-8">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Cifra 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 ambient-shadow border border-outline-variant/30 flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-primary-fixed/50 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-on-surface font-semibold">134 114</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">visitantes registrados en 2026</p>
+</div>
+</div>
+<!-- Cifra 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 ambient-shadow border border-outline-variant/30 flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-secondary-fixed/50 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="landscape">landscape</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-on-surface font-semibold">3</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">recursos con registro</p>
+</div>
+</div>
+<!-- Cifra 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 ambient-shadow border border-outline-variant/30 flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-tertiary-fixed/60 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="hotel">hotel</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-on-surface font-semibold">27</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">hospedajes del registro MINCETUR</p>
+</div>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-right mt-4">
+          Fuente: DIRCETUR Ayacucho y MINCETUR
+        </p>
+</div>
+</section>
+<!-- 4. Sección "¿Qué te gustaría vivir?" -->
+<section class="py-16 md:py-20 bg-surface" id="visitar">
+<div class="max-w-7xl mx-auto px-6 md:px-8">
+<div class="max-w-2xl mb-12">
+<span class="font-label-md text-label-md uppercase tracking-wider text-primary">Experiencias Auténticas</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mt-2">
+            ¿Qué te gustaría vivir?
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-3">
+            Explora Ayacucho según tus intereses: desde complejos arqueológicos preincaicos hasta talleres familiares de arte popular.
+          </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1: Historia y arqueología -->
+<a class="group relative rounded-xl overflow-hidden bg-surface-container-lowest ambient-shadow border border-outline-variant/30 flex flex-col" href="#">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Ancient stone ruins of the Wari archaeological complex in Ayacucho, Peru, under crisp morning Andean sunlight. Textured volcanic stone walls, dry golden highland grass, and distant mountains. Warm editorial travel photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWbSb_E_KQRMiLZr_szSjo9sECRfBbprekk-OJvRLxhVyQOpnPUe7gSwntipW0xBqzEyo67Oe3Z4BBIG4k-GVPS40L1-LzHUNPcUkYjQwmAMJ2e18ChFo7NBX052MYUC6tGRxcC6vDB3R_-ssXyvrg-Wq_dZGD2cvYlf0JWNMaaFMUSloFWrvvtTQDqVxa6u4uWOH5wM5gP8dNhiblgnDznTuKFRP3QsUhveBUvQ3PE4JzHXlOLwSt4BSABzkCww"/>
+<div class="absolute top-3 left-3 w-10 h-10 rounded-lg bg-surface-container-lowest/90 backdrop-blur-sm text-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Historia y arqueología</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Wari, Vilcashuamán y santuarios históricos.</p>
+</div>
+<span class="font-label-md text-label-md text-primary mt-4 inline-flex items-center gap-1">
+                Explorar <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</span>
+</div>
+</a>
+<!-- Card 2: Fe y arte religioso -->
+<a class="group relative rounded-xl overflow-hidden bg-surface-container-lowest ambient-shadow border border-outline-variant/30 flex flex-col" href="#">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Interior of a historic colonial church in Ayacucho, Peru, featuring an ornate gold-leaf altarpiece and soft candlelight. Warm terracotta and golden tones, serene spiritual atmosphere, editorial architectural photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1IYflFflbHS-1rd9VpimKmCqFpWxyerA0PzaUg9aJNmT_becblE6z1tkBRohsiUiChSphO7Sq6S-9kAkKennFzFenEIsGl4L_eO6BTCDVwrctPtgFRP0h0MJ_J5xrCoObFN1VNkCRm2Qq4rBL0zioJAVcMP4lNQZ4EFRk0Sfbf66vITUuPU3zN1Vr7Xs8HBOMmNcQPl1eqSc0m-b9bxdQC67Zm5cs8R3GtG3V_UWOlS6Ep72kK-Rg8xyBBqOcGA"/>
+<div class="absolute top-3 left-3 w-10 h-10 rounded-lg bg-surface-container-lowest/90 backdrop-blur-sm text-tertiary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined" data-icon="church">church</span>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Fe y arte religioso</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Catedral, templos coloniales y retablos.</p>
+</div>
+<span class="font-label-md text-label-md text-primary mt-4 inline-flex items-center gap-1">
+                Explorar <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</span>
+</div>
+</a>
+<!-- Card 3: Naturaleza y paisajes -->
+<a class="group relative rounded-xl overflow-hidden bg-surface-container-lowest ambient-shadow border border-outline-variant/30 flex flex-col" href="#">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Turquoise natural pools of Millpu in Ayacucho, Peru, surrounded by dramatic Andean canyon rock formations and lush highland vegetation. Bright natural daylight, crisp water reflections, editorial landscape photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHVVeLNSuMA3QmzF7XY3u47UBtpQCUqtvUaysgT6DC7HmDQJvfgnkjcxU7Z-hOOAlDjFt-LOerllrbqWjn10uVlJDbJL7xaGCsyc4e70b5c64I_fL-P8kzMWr0GWQDpnSVs3Ha_jfuBmDB3Bqt8aTyorVInnYtZLDaLn9SOGpbUmO8UmDymTS0toxAPJmm7jDNgpoYRhV5MUMn7ScDkeguXiNQrfl72mVeFI9d0SU5YbwClL0I-NdErWEZTmSngw"/>
+<div class="absolute top-3 left-3 w-10 h-10 rounded-lg bg-surface-container-lowest/90 backdrop-blur-sm text-secondary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined" data-icon="forest">forest</span>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Naturaleza y paisajes</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Aguas turquesas, bosques de puyas y cañones.</p>
+</div>
+<span class="font-label-md text-label-md text-primary mt-4 inline-flex items-center gap-1">
+                Explorar <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</span>
+</div>
+</a>
+<!-- Card 4: Artesanía y tradición -->
+<a class="group relative rounded-xl overflow-hidden bg-surface-container-lowest ambient-shadow border border-outline-variant/30 flex flex-col" href="#">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Traditional Ayacucho artisan workshop in Santa Ana neighborhood displaying colorful hand-painted retablos and woven Andean textiles in terracotta, gold, green, and blue. Warm natural window light, rich cultural craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVPBRiFFef137MS7rhruKG1giOOVnnL1Sx8_NBfOJWRPs6DozQ0ft0hMQc2EmVgn9ZtUKPtNfry6MthhaTK5DBjf9H0MJhm7FYRjfuB06s4P1mquxN1ZDo94gmgprzgwvYQ4kZL00InPSiIUlJQ5pnvQjshYDBejNFF9bcUdYQ5S1FjFgWG-E7HdoNDp6W6sFBGmWgBMBp-Yhb_MlyaD813cH-clh-3JhLyWFRLP_I4TN2kt7jGlFUbl7nwxeYSA"/>
+<div class="absolute top-3 left-3 w-10 h-10 rounded-lg bg-surface-container-lowest/90 backdrop-blur-sm text-primary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Artesanía y tradición</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Barrio de Santa Ana, piedra de Huamanga y telares.</p>
+</div>
+<span class="font-label-md text-label-md text-primary mt-4 inline-flex items-center gap-1">
+                Explorar <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</span>
+</div>
+</a>
+</div>
+</div>
+</section>
+<!-- 5. Atractivos Destacados -->
+<section class="py-16 md:py-20 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-6 md:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+<div>
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary">Imperdibles de la Región</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mt-2">
+              Atractivos destacados
+            </h2>
+</div>
+<a class="font-label-lg text-label-lg text-primary hover:underline inline-flex items-center gap-1" href="#">
+            Ver todos los atractivos <span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Atractivo 1 -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden ambient-shadow border border-outline-variant/30 flex flex-col">
+<div class="aspect-[16/10] overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Pampa de Ayacucho Historic Sanctuary with the tall white stone obelisk monument against vast green and golden Andean plains and dramatic clouds. Editorial travel photography, crisp natural light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJhuV77vsTRZfBHViSIsyJvOREKO1rsfsVRpR6oAjv9WFqzaCDcMX-Auf_i00Bxo3WsyKh0FgOCsj5M_7MrWeysnlYPxKVYk_QTNEMoiaXAaiv7FP-dF699fxOmB7PkxoxmFwb0AODfZ3sJoa-hN8XTTJH5SOcdhQyme2eYuSVAA7B9KAhPLCYHx0Bj8cCvLZS_zRRKR-oW9mqVoDYD_aKS1e2mYRxnsCa5dOgZGuggIrkrQDlJ0Y7p7jUwiujhA"/>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="font-label-sm text-label-sm bg-tertiary-fixed/70 text-on-tertiary-fixed px-3 py-1 rounded-lg">
+                    Historia y Patrimonio
+                  </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+                    Quinua
+                  </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Santuario Histórico de la Pampa de Ayacucho</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+                  Escenario de la Batalla de Ayacucho (1824) a 3 396 m s. n. m., rodeado de paisajes andinos y talleres alfareros.
+                </p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/30 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">37 km desde Huamanga</span>
+<a class="font-label-lg text-label-lg text-primary hover:text-primary-container inline-flex items-center gap-1.5" href="#mapa">
+<span class="material-symbols-outlined text-[18px]" data-icon="directions">directions</span>
+                  Cómo llegar
+                </a>
+</div>
+</div>
+</article>
+<!-- Atractivo 2 -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden ambient-shadow border border-outline-variant/30 flex flex-col">
+<div class="aspect-[16/10] overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Complejo Arqueológico Wari in Ayacucho, Peru, showcasing ancient pre-Inca stone walls, megalithic chambers, and cactus-dotted Andean hills under warm afternoon sun. Editorial documentary photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgtY_6c4dw07f689fCq3hmVsX63TrJ8JSld5H20PK7v273NEj2xbzHahEtQ--L-Jlr2B2of5bCTf86ViUyqYfpnZynQsDYtuUouEt4VUSLjd0pMV8WBspa1ePu-ERs1V4E3N0jZg9tqRwJ_QrsKhzD6ZUzJBQBNjScUKgaIvc_YaM3OBq0TsfOrQfU5eAef9EiXIP2iWWWFO9KE54pjBrE2LEmDjxTl5iN9K1A3B2zZaGQswimugrGzHq6uf1mQA"/>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="font-label-sm text-label-sm bg-primary-fixed/60 text-on-primary-fixed-variant px-3 py-1 rounded-lg">
+                    Arqueología
+                  </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+                    Pacaycasa
+                  </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Complejo Arqueológico Wari</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+                  Capital del primer imperio andino (600–1100 d. C.), con galerías subterráneas, plazas ceremoniales y museo de sitio.
+                </p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/30 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">22 km desde Huamanga</span>
+<a class="font-label-lg text-label-lg text-primary hover:text-primary-container inline-flex items-center gap-1.5" href="#mapa">
+<span class="material-symbols-outlined text-[18px]" data-icon="directions">directions</span>
+                  Cómo llegar
+                </a>
+</div>
+</div>
+</article>
+<!-- Atractivo 3 -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden ambient-shadow border border-outline-variant/30 flex flex-col">
+<div class="aspect-[16/10] overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Aguas Turquesas de Millpu in Circamarca, Ayacucho, Peru, featuring terraced emerald and turquoise natural pools cascading down a rugged Andean gorge. Clear daylight, vibrant natural colors, editorial travel photo." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBd01_e7RfcDNJyrpfrpoEKwczuj1ecQrZSE7jSTFqj216L-g3heZyuQw5RyYdA_0wEUc_MuY6O8B0MKcrxD7UfJwCriyfVQhjLOzvyBevl_JV4XGv2XB57JbWyXDZ54Ud3EUYeeh3E5_g-HbbCoIFDuePDEh8aYOsbU5gSls_kk5kyp8uWZ3NMlUNgL1v9CWpL0ryvhdA7p8Yow_ezhXRxy-4v1VtL6j7runqQtndoXEvatAj-4Ldlewb8E2yO8w"/>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="font-label-sm text-label-sm bg-secondary-fixed/60 text-on-secondary-fixed-variant px-3 py-1 rounded-lg">
+                    Naturaleza
+                  </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+                    Circamarca
+                  </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Aguas Turquesas de Millpu</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+                  Más de veinte pozas naturales de intenso color turquesa esculpidas entre cañones rocosos y cascadas cristalinas.
+                </p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/30 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">115 km desde Huamanga</span>
+<a class="font-label-lg text-label-lg text-primary hover:text-primary-container inline-flex items-center gap-1.5" href="#mapa">
+<span class="material-symbols-outlined text-[18px]" data-icon="directions">directions</span>
+                  Cómo llegar
+                </a>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- 6. Dónde Dormir -->
+<section class="py-16 md:py-20 bg-surface" id="dormir">
+<div class="max-w-7xl mx-auto px-6 md:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+<div>
+<span class="font-label-md text-label-md uppercase tracking-wider text-primary">Hospitalidad Certificada</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mt-2">
+              Dónde dormir
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+              Establecimientos formales inscritos en el directorio oficial de MINCETUR.
+            </p>
+</div>
+<a class="font-label-lg text-label-lg text-primary hover:underline inline-flex items-center gap-1" href="#">
+            Ver los 27 hospedajes <span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Hotel 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden ambient-shadow border border-outline-variant/30 flex flex-col">
+<div class="aspect-[16/10] overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Boutique colonial hotel courtyard in Huamanga, Ayacucho, with stone arches, terracotta roof tiles, warm ambient lanterns, and Andean woven cushions. Inviting, refined editorial hospitality photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_sQ2UhJHx2A7ys4CF6yM-JSN883JBsIu1aMGIK4PomB77OhhuCSvbwBz1_PXqaRsAp9ehm0qJ2LaABJteKQLJOGIc-VBBpH_mhH4joMGAZDQABtONmsvkuKatpsvqHfyRFNg8tgfYv3hqE3TVdgWsnZbbiwcbXDjOKwojLPYa6G7qFpZRQcehrjCMKAhJc2gbchFVd7EeF4wdHiSSmnh3kAC_k4lOWEUEeXDQO82Iusbz4fjTXZmyYOyWFKI7Xw"/>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1 text-tertiary-fixed-dim mb-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-1">4.8</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Hotel Santa Rosa Huamanga</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+                  Ayacucho (Centro Histórico)
+                </p>
+</div>
+<div class="mt-6">
+<a class="inline-flex items-center justify-center w-full border border-primary text-primary hover:bg-primary-container hover:text-on-primary-container font-label-lg text-label-lg py-2.5 rounded-lg transition-colors duration-200" href="#">
+                  Ver ficha
+                </a>
+</div>
+</div>
+</div>
+<!-- Hotel 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden ambient-shadow border border-outline-variant/30 flex flex-col">
+<div class="aspect-[16/10] overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Warm modern Andean hotel suite in Ayacucho featuring natural wood furniture, crisp cream linens, and handmade terracotta and indigo textile accents. Soft morning light, serene editorial interior photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTR9zN750bZP6DFYVwYjnWyULMR7Sk8Muz_Kjmznb1rhiZNKon5pfmhPS3oWTbX-BBfwfnIDEUsqYTg4CaIOAJqZh6rb8Iy3HtSitmJlfqiUmE81eH7ryr_z4MfjaaLJCHwMJgWsLrhWGtEUdRZHt3mk7vOAKqrBMy8nuWuUradnKrEHBOtG2ChV4pXaOaXH7UyRJt1kB-8nr7tQqVTnRtEVkAn6EpaVhyaoISTTq2d-qxzZqUzEQS7DSBjhRfDA"/>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1 text-tertiary-fixed-dim mb-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-1">4.6</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">ViaVia Café &amp; Hotel Plaza</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+                  Portal Constitución, Ayacucho
+                </p>
+</div>
+<div class="mt-6">
+<a class="inline-flex items-center justify-center w-full border border-primary text-primary hover:bg-primary-container hover:text-on-primary-container font-label-lg text-label-lg py-2.5 rounded-lg transition-colors duration-200" href="#">
+                  Ver ficha
+                </a>
+</div>
+</div>
+</div>
+<!-- Hotel 3 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden ambient-shadow border border-outline-variant/30 flex flex-col">
+<div class="aspect-[16/10] overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Charming eco-lodge in Quinua, Ayacucho, built with adobe walls and terracotta tiles, overlooking green Andean valleys and distant mountains. Peaceful rural atmosphere, warm golden hour light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX_V_XkNj3q3Uu9R42YNOSKJcA2Bsv7HaZitZODxd_rSi8rHxUOalFM9uIiKZDFwGwToA4lZJEbR7Po4AwpAknVe97TMoUEC-OZpGDrAPX8s3LYmidM3iSfLZqt91QxFwvLO57PK5KcgsSXS5yTChOaPsFMn6vmZfGrNEybvn9cp7m1pYRa28GiY4AjxsK6JqtYJG0V-sTZce7AVWlRA9zEYGTE5dbKLMmPaWgCKM65Y3Ejr4EvpfEPJNtvOgfOA"/>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1 text-tertiary-fixed-dim mb-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-1">4.7</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Posada Valle de Quinua</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+                  Quinua
+                </p>
+</div>
+<div class="mt-6">
+<a class="inline-flex items-center justify-center w-full border border-primary text-primary hover:bg-primary-container hover:text-on-primary-container font-label-lg text-label-lg py-2.5 rounded-lg transition-colors duration-200" href="#">
+                  Ver ficha
+                </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. Próximos Eventos -->
+<section class="py-16 md:py-20 bg-surface-container-low" id="eventos">
+<div class="max-w-7xl mx-auto px-6 md:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+<div>
+<span class="font-label-md text-label-md uppercase tracking-wider text-tertiary">Calendario Cultural</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mt-2">
+              Próximos eventos
+            </h2>
+</div>
+<a class="font-label-lg text-label-lg text-primary hover:underline inline-flex items-center gap-1" href="#">
+            Ver calendario completo <span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+<div class="space-y-4">
+<!-- Evento 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 md:p-6 ambient-shadow border border-outline-variant/30 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+<div class="bg-primary-container text-on-primary-container rounded-xl px-5 py-3 text-center shrink-0 min-w-[92px]">
+<span class="block font-label-sm text-label-sm uppercase tracking-wider opacity-90">ABR</span>
+<span class="block font-headline-md text-headline-md font-bold leading-tight">13–20</span>
+</div>
+<div class="flex-1">
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="font-label-sm text-label-sm bg-tertiary-fixed/70 text-on-tertiary-fixed px-2.5 py-0.5 rounded">Patrimonio Cultural</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Huamanga</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Semana Santa en Ayacucho</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Procesiones nocturnas, alfombras de flores, ferias artesanales y música sacra en el centro histórico.
+              </p>
+</div>
+<a class="font-label-lg text-label-lg text-primary hover:text-primary-container shrink-0 inline-flex items-center gap-1" href="#">
+              Detalles <span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<!-- Evento 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 md:p-6 ambient-shadow border border-outline-variant/30 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed rounded-xl px-5 py-3 text-center shrink-0 min-w-[92px]">
+<span class="block font-label-sm text-label-sm uppercase tracking-wider">MAY</span>
+<span class="block font-headline-md text-headline-md font-bold leading-tight">15</span>
+</div>
+<div class="flex-1">
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="font-label-sm text-label-sm bg-secondary-fixed/60 text-on-secondary-fixed-variant px-2.5 py-0.5 rounded">Tradición</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Luricocha, Huanta</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Festival de la Palta y Gastronomía Andina</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Degustación de puca picante, chicharrón, frutas del valle y danzas folclóricas de la provincia de Huanta.
+              </p>
+</div>
+<a class="font-label-lg text-label-lg text-primary hover:text-primary-container shrink-0 inline-flex items-center gap-1" href="#">
+              Detalles <span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<!-- Evento 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 md:p-6 ambient-shadow border border-outline-variant/30 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+<div class="bg-primary-container text-on-primary-container rounded-xl px-5 py-3 text-center shrink-0 min-w-[92px]">
+<span class="block font-label-sm text-label-sm uppercase tracking-wider opacity-90">JUN</span>
+<span class="block font-headline-md text-headline-md font-bold leading-tight">24</span>
+</div>
+<div class="flex-1">
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="font-label-sm text-label-sm bg-primary-fixed/60 text-on-primary-fixed-variant px-2.5 py-0.5 rounded">Festividad</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Vilcashuamán</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Vilcas Raymi – Fiesta del Sol</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Escenificación ceremonial inca en el Ushno y Templo del Sol, con participación de comunidades locales.
+              </p>
+</div>
+<a class="font-label-lg text-label-lg text-primary hover:text-primary-container shrink-0 inline-flex items-center gap-1" href="#">
+              Detalles <span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 8. Pie Oscuro con Franja Textil Andina en su Borde Superior -->
+<footer class="bg-inverse-surface text-inverse-on-surface">
+<!-- Franja Fina Textil Andina (Rojo, Amarillo, Verde, Azul) -->
+<div class="w-full h-[3px] flex">
+<div class="w-1/4 h-full bg-error"></div>
+<div class="w-1/4 h-full bg-tertiary-fixed-dim"></div>
+<div class="w-1/4 h-full bg-secondary"></div>
+<div class="w-1/4 h-full bg-on-secondary-fixed-variant"></div>
+</div>
+<div class="w-full px-6 md:px-8 max-w-7xl mx-auto py-12">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-outline/30">
+<!-- Marca y Fuentes -->
+<div class="md:col-span-5">
+<div class="font-headline-sm text-headline-sm text-inverse-on-surface font-bold flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-inverse-primary" data-icon="temple_hindu">temple_hindu</span>
+<span>Turismo Ayacucho</span>
+</div>
+<p class="font-body-sm text-body-sm text-inverse-on-surface/80 max-w-sm">
+            Portal turístico oficial de la región Ayacucho. Información verificada de atractivos, hospedajes y calendario cultural.
+          </p>
+<p class="font-label-sm text-label-sm text-inverse-primary mt-4">
+            Fuentes oficiales: DIRCETUR Ayacucho · MINCETUR
+          </p>
+</div>
+<!-- Enlaces de Navegación -->
+<div class="md:col-span-7 flex flex-wrap gap-x-8 gap-y-3 md:justify-end items-start">
+<a class="font-label-lg text-label-lg text-inverse-on-surface hover:text-inverse-primary transition-colors duration-200" href="#visitar">Qué visitar</a>
+<a class="font-label-lg text-label-lg text-inverse-on-surface hover:text-inverse-primary transition-colors duration-200" href="#dormir">Dónde dormir</a>
+<a class="font-label-lg text-label-lg text-inverse-on-surface hover:text-inverse-primary transition-colors duration-200" href="#comer">Dónde comer</a>
+<a class="font-label-lg text-label-lg text-inverse-on-surface hover:text-inverse-primary transition-colors duration-200" href="#eventos">Eventos</a>
+<a class="font-label-lg text-label-lg text-inverse-on-surface hover:text-inverse-primary transition-colors duration-200" href="#mapa">Mapa</a>
+<a class="font-label-lg text-label-lg text-inverse-on-surface hover:text-inverse-primary transition-colors duration-200" href="#planificador">Planificador</a>
+</div>
+</div>
+<div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+<p class="font-body-sm text-body-sm text-inverse-on-surface/75">
+          © 2025 Gobierno Regional de Ayacucho - Fuentes de datos oficiales
+        </p>
+<a class="font-label-sm text-label-sm text-inverse-on-surface/60 hover:text-inverse-primary transition-colors duration-200" href="#">
+          Acceso administrativo
+        </a>
+</div>
+</div>
+</footer>
+<!-- 9. Asistente Virtual tipo Chatbot (Esquina Inferior Derecha) -->
+<div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+<!-- Panel del Chat Abierto -->
+<div class="w-[340px] sm:w-[380px] bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/50 overflow-hidden flex flex-col max-h-[520px]" id="chatbot-panel">
+<!-- Encabezado -->
+<div class="bg-primary-container text-on-primary-container px-4 py-3.5 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-surface-container-lowest/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="smart_toy">smart_toy</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg font-semibold leading-tight">Asistente turístico de Ayacucho</h4>
+<span class="font-label-sm text-label-sm opacity-85">En línea</span>
+</div>
+</div>
+<button aria-label="Cerrar asistente" class="p-1 rounded-lg hover:bg-on-primary/15 transition-colors" id="close-chat-btn" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="close">close</span>
+</button>
+</div>
+<!-- Cuerpo del Chat -->
+<div class="p-4 space-y-3 overflow-y-auto bg-surface-container-low/60 flex-1" id="chat-messages">
+<!-- Mensaje de Bienvenida -->
+<div class="bg-surface-container-lowest p-3 rounded-xl rounded-tl-none border border-outline-variant/30 shadow-sm max-w-[90%]">
+<p class="font-body-sm text-body-sm text-on-surface">
+            ¡Hola! Soy tu guía virtual de Ayacucho. ¿En qué te puedo ayudar hoy para planear tu visita?
+          </p>
+</div>
+<!-- Chips de Sugerencias -->
+<div class="flex flex-wrap gap-1.5">
+<button class="chat-chip font-label-sm text-label-sm bg-surface-container-lowest hover:bg-primary-fixed/40 text-primary border border-outline-variant/60 px-2.5 py-1.5 rounded-lg transition-colors" type="button">
+            ¿Qué visitar en 1 día?
+          </button>
+<button class="chat-chip font-label-sm text-label-sm bg-surface-container-lowest hover:bg-primary-fixed/40 text-primary border border-outline-variant/60 px-2.5 py-1.5 rounded-lg transition-colors" type="button">
+            Hoteles en el centro
+          </button>
+<button class="chat-chip font-label-sm text-label-sm bg-surface-container-lowest hover:bg-primary-fixed/40 text-primary border border-outline-variant/60 px-2.5 py-1.5 rounded-lg transition-colors" type="button">
+            ¿Cómo llego a Wari?
+          </button>
+<button class="chat-chip font-label-sm text-label-sm bg-surface-container-lowest hover:bg-primary-fixed/40 text-primary border border-outline-variant/60 px-2.5 py-1.5 rounded-lg transition-colors" type="button">
+            Eventos este mes
+          </button>
+</div>
+<!-- Respuesta de Ejemplo con Mini Tarjeta -->
+<div class="bg-surface-container-lowest p-3 rounded-xl rounded-tl-none border border-outline-variant/30 shadow-sm space-y-2.5 max-w-[92%]">
+<p class="font-body-sm text-body-sm text-on-surface">
+            Te recomiendo iniciar tu recorrido en el <strong>Complejo Arqueológico Wari</strong>, a 22 km al norte de Huamanga:
+          </p>
+<div class="bg-surface-container-low rounded-lg overflow-hidden border border-outline-variant/40 flex items-center gap-3 p-2">
+<img class="w-16 h-16 rounded-md object-cover shrink-0" data-alt="Small thumbnail photograph of Wari archaeological ruins in Ayacucho with stone walls and blue Andean sky, warm editorial tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgTzvIuc19BsiWQwN2PoHKjH_r-ShkU37ytXBxnG6ChMtXDkeR-P_l3A12aAVYZUu5KX0BRCcJBTf4mfjIWczY52ziHhsWLEyOxVVUFAf_l3hl-eJJHYgwmUWnleASYflLlrhtP5slQ9loh3eX-rM7VuOos9qg__YPzRiIPTowiJ_c-JRi_ODEzIy4srIKPyT-Oeklcv3yZt4x3vXOtYaoEpupVp9GPZH11C9gGi7vSoykSvu9PFMHbLAiwDNxsQ"/>
+<div class="flex-1 min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Complejo Wari</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Pacaycasa · 35 min</p>
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:underline mt-1" href="#mapa">
+<span class="material-symbols-outlined text-[14px]" data-icon="map">map</span>
+                Ver en el mapa
+              </a>
+</div>
+</div>
+</div>
+</div>
+<!-- Campo de Texto y Aviso -->
+<div class="p-3 bg-surface-container-lowest border-t border-outline-variant/30">
+<form class="flex items-center gap-2" id="chat-form">
+<input class="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary-container" id="chat-input" placeholder="Escribe tu pregunta…" type="text"/>
+<button aria-label="Enviar" class="bg-primary-container hover:bg-primary text-on-primary-container p-2 rounded-lg transition-colors shrink-0" type="submit">
+<span class="material-symbols-outlined text-[20px]" data-icon="send">send</span>
+</button>
+</form>
+<p class="font-label-sm text-label-sm text-on-surface-variant/80 text-center mt-2">
+          Respuestas basadas en datos oficiales del portal
+        </p>
+</div>
+</div>
+<!-- Botón Flotante Circular + Texto -->
+<button class="flex items-center gap-3 bg-primary-container hover:bg-primary text-on-primary-container pl-4 pr-3 py-2.5 rounded-full shadow-xl transition-all duration-200 active:scale-95" id="toggle-chat-btn" type="button">
+<span class="font-label-lg text-label-lg hidden sm:inline">¿Te ayudo a planear tu viaje?</span>
+<span class="w-10 h-10 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]" data-icon="pets">pets</span>
+</span>
+</button>
+</div>
+<script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Chatbot toggle
+    const chatPanel = document.getElementById('chatbot-panel');
+    const toggleChatBtn = document.getElementById('toggle-chat-btn');
+    const closeChatBtn = document.getElementById('close-chat-btn');
+
+    toggleChatBtn?.addEventListener('click', () => {
+      chatPanel.classList.toggle('hidden');
+    });
+
+    closeChatBtn?.addEventListener('click', () => {
+      chatPanel.classList.add('hidden');
+    });
+
+    // Suggestion chips & form
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const chatMessages = document.getElementById('chat-messages');
+
+    function appendUserMessage(text) {
+      const msg = document.createElement('div');
+      msg.className = 'bg-primary-container text-on-primary-container p-3 rounded-xl rounded-tr-none shadow-sm max-w-[85%] ml-auto';
+      msg.innerHTML = `<p class="font-body-sm text-body-sm">${text}</p>`;
+      chatMessages.appendChild(msg);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    document.querySelectorAll('.chat-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        appendUserMessage(chip.textContent.trim());
+      });
+    });
+
+    chatForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = chatInput.value.trim();
+      if (!val) return;
+      appendUserMessage(val);
+      chatInput.value = '';
+    });
+  </script>
+</body></html>

@@ -29,9 +29,13 @@ Requisitos: Node.js 24+.
 npm install
 cp .env.example .env.local   # completar con la URL y la clave publicable de Supabase
 npm run dev                  # http://localhost:3000
-npm test                     # pruebas unitarias
+npm test                     # pruebas unitarias (Vitest)
+npm run test:e2e             # pruebas E2E (Playwright, Chrome instalado) contra https://juliosis.lat
+npm run test:carga           # prueba de carga (k6)
 npm run lint && npm run typecheck && npm run build
 ```
+
+Las pruebas E2E recorren el portal en escritorio y móvil: navegación, destinos sin imágenes repetidas, ficha, calendario con Google Calendar e `.ics`, rutas, gastronomía, directorio, reserva de demostración y controles de seguridad del panel. Para probar en local: `E2E_BASE_URL=http://localhost:3000 npm run test:e2e`.
 
 Base de datos: aplicar `supabase/migrations/*.sql` en orden y luego `supabase/seed.sql`.
 
