@@ -64,7 +64,10 @@ Datos de viaje de los 23 atractivos:
 
 ## Imágenes generadas con IA (Google Stitch)
 
-Las imágenes de `public/images/ia-stitch/` se generaron en el proyecto de Stitch "Turismo Ayacucho - juliosis.lat". No son fotografías de los lugares: en el portal siempre se muestran con el rótulo "Imagen ilustrativa generada con IA". Se usan en la portada, en hoteles sin foto propia y en atractivos sin foto libre disponible.
+Las imágenes de `public/images/ia-stitch/` se generaron en el proyecto de Stitch "Turismo Ayacucho - juliosis.lat". No son fotografías de los lugares ni de los establecimientos: en el portal siempre se muestran con el rótulo "Imagen ilustrativa (IA)". Se usan en la portada, en atractivos sin foto libre disponible, en hospedajes, restaurantes y mercados sin foto propia, y en la página de gastronomía.
+
+- `hospedaje-*.webp` y `hotel-*.webp`, `ecolodge-quinua.webp` (11 imágenes): se reparten por orden alfabético (`src/lib/imagenes-ia.ts`), así dos tarjetas seguidas no repiten imagen y cada hospedaje conserva la misma en todo el portal.
+- `plato-*.webp` (8 imágenes): una por plato o bebida de `/gastronomia`.
 
 ## Datos de demostración (no reales)
 

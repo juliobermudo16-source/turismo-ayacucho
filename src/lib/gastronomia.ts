@@ -27,7 +27,7 @@ export const GRUPOS_GASTRONOMIA: { clave: '' | Grupo; etiqueta: string }[] = [
 const RESTAURANTES = { texto: 'Restaurantes del directorio', href: '/gastronomia#donde-comer' }
 const MERCADO = { texto: 'Mercado Nery García Zárate', href: '/prestadores/mercado-nery-garcia-zarate-ayacucho' }
 
-export const PLATOS: Plato[] = [
+const LISTA: Omit<Plato, 'imagen'>[] = [
   { slug: 'puca-picante', nombre: 'Puca picante', etiqueta: 'Plato bandera', grupo: 'platos',
     descripcion: 'Guiso de papa en salsa roja de ají panca y maní tostado, servido con arroz y chicharrón de cerdo.', dondeProbar: RESTAURANTES },
   { slug: 'mondongo', nombre: 'Mondongo ayacuchano', etiqueta: 'Caldo festivo', grupo: 'platos',
@@ -45,3 +45,6 @@ export const PLATOS: Plato[] = [
   { slug: 'cafe-cacao', nombre: 'Café y cacao del VRAEM', etiqueta: 'Selva alta', grupo: 'bebidas',
     descripcion: 'Cafés de altura y cacao fino de aroma cultivados en la provincia de La Mar.', dondeProbar: { texto: 'Ruta Selva alta y cacao', href: '/planificador#selva-alta-y-ruta-del-cacao' } },
 ]
+
+/** Cada plato tiene su propia ilustración generada con IA en Stitch (`public/images/ia-stitch/plato-*.webp`). */
+export const PLATOS: Plato[] = LISTA.map((p) => ({ ...p, imagen: `/images/ia-stitch/plato-${p.slug}.webp` }))

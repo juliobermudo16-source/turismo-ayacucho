@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Map from '@/components/map/Map'
 import { PROVIDER_TYPES } from '@/lib/domain'
 import { fotoDemoLocal } from '@/lib/demo-fotos'
+import { imagenesHospedaje, TIPOS_HOSPEDAJE } from '@/lib/imagenes-ia'
 import { listProviders, providerLayer } from '@/lib/public-data'
 
 export const revalidate = 300
@@ -21,15 +22,11 @@ const GROUPS: Record<string, { label: string; types: string[] }> = {
   agencia: { label: 'Agencias y guías', types: ['AGENCIA', 'OPERADOR', 'GUIA'] },
 }
 
-/** Imágenes ilustrativas (IA, Stitch) o ilustraciones del proyecto: no muestran a ningún establecimiento. */
+/** Imágenes ilustrativas (IA, Stitch) de platos típicos para restaurantes y mercados sin foto propia. */
 const ILUSTRACION: Record<string, string> = {
-  HOTEL: '/images/ia-stitch/hotel-patio.webp',
-  HOSTAL: '/images/ia-stitch/hotel-habitacion.webp',
-  ALOJAMIENTO: '/images/ia-stitch/ecolodge-quinua.webp',
-  RESTAURANTE: '/images/ilustraciones/restaurante.svg',
-  MERCADO: '/images/ilustraciones/restaurante.svg',
+  RESTAURANTE: '/images/ia-stitch/plato-puca-picante.webp',
+  MERCADO: '/images/ia-stitch/plato-pan-chapla.webp',
 }
-const HOSPEDAJE = ['HOTEL', 'HOSTAL', 'ALOJAMIENTO']
 const titulo = (s: string) => s.toLowerCase().replace(/(^|\s)\p{L}/gu, (c) => c.toUpperCase())
 
 export default async function ProvidersPage({ searchParams }: PageProps<'/prestadores'>) {
@@ -40,6 +37,7 @@ export default async function ProvidersPage({ searchParams }: PageProps<'/presta
   const view = sp.vista === 'mapa' ? 'mapa' : 'lista'
 
   const todos = await listProviders({ sort: 'nombre' })
+  const imagenes = imagenesHospedaje(todos)
   const distritos = [...new Set(todos.map((p) => p.district).filter((d): d is string => !!d))].sort((a, b) => a.localeCompare(b, 'es'))
   const items = todos.filter((p) =>
     (!tipo || GROUPS[tipo].types.includes(p.type)) &&
@@ -122,7 +120,7 @@ export default async function ProvidersPage({ searchParams }: PageProps<'/presta
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((p) => {
               const propia = fotoDemoLocal(p.slug) ?? p.cover_image_url
-              const img = propia ?? ILUSTRACION[p.type] ?? null
+              const img = propia ?? imagenes.get(p.slug) ?? ILUSTRACION[p.type] ?? null
               const estrellas = Number(p.description?.match(/\((\d) Estrella/)?.[1] ?? 0)
               const mincetur = p.description?.includes('MINCETUR')
               return (
@@ -145,7 +143,7 @@ export default async function ProvidersPage({ searchParams }: PageProps<'/presta
                     <p className="mt-1 line-clamp-2 text-sm text-muted">{p.description?.split('. Establecimiento')[0].split('. Ubicación')[0]}</p>
                     <div className="mt-auto flex items-center justify-between border-t border-line pt-4 text-xs">
                       <Link href={`/prestadores/${p.slug}`} className="font-semibold hover:underline">Ver ficha</Link>
-                      {HOSPEDAJE.includes(p.type) && <Link href={`/reservas?hospedaje=${p.slug}`} className="font-semibold text-brand-600 hover:underline">Solicitar reserva →</Link>}
+                      {TIPOS_HOSPEDAJE.includes(p.type) && <Link href={`/reservas?hospedaje=${p.slug}`} className="font-semibold text-brand-600 hover:underline">Solicitar reserva →</Link>}
                     </div>
                   </div>
                 </li>

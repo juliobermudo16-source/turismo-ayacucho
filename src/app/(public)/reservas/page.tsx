@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { imagenesHospedaje, TIPOS_HOSPEDAJE } from '@/lib/imagenes-ia'
 import { listProviders } from '@/lib/public-data'
 import { ReservaDemo, type HospedajeReserva } from './ReservaDemo'
 
@@ -12,17 +13,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 }
 
-const IMAGEN: Record<string, string> = {
-  HOTEL: '/images/ia-stitch/hotel-patio.webp',
-  HOSTAL: '/images/ia-stitch/hotel-habitacion.webp',
-  ALOJAMIENTO: '/images/ia-stitch/ecolodge-quinua.webp',
-}
 const titulo = (s: string) => s.toLowerCase().replace(/(^|\s)\p{L}/gu, (c) => c.toUpperCase())
 
 export default async function ReservasPage({ searchParams }: PageProps<'/reservas'>) {
   const sp = await searchParams
   const inicial = typeof sp.hospedaje === 'string' ? sp.hospedaje : undefined
-  const lista = await listProviders({ types: ['HOTEL', 'HOSTAL', 'ALOJAMIENTO'], sort: 'nombre' })
+  const lista = await listProviders({ types: TIPOS_HOSPEDAJE, sort: 'nombre' })
+  const imagenes = imagenesHospedaje(lista)
   const hospedajes: HospedajeReserva[] = lista.map((p) => ({
     slug: p.slug,
     nombre: titulo(p.trade_name),
@@ -30,7 +27,7 @@ export default async function ReservasPage({ searchParams }: PageProps<'/reserva
     distrito: p.district ? titulo(p.district) : null,
     detalle: p.description?.split('. Establecimiento')[0] ?? '',
     web: p.website,
-    imagen: IMAGEN[p.type] ?? IMAGEN.HOTEL,
+    imagen: imagenes.get(p.slug) ?? '/images/ia-stitch/hotel-patio.webp',
   }))
 
   return (
