@@ -15,7 +15,7 @@ export default async function NewPasswordPage() {
     <main className="flex flex-1 items-center justify-center bg-gradient-to-br from-brand-50 to-amber-50 px-4 py-16">
       <div className="w-full max-w-sm rounded-2xl border border-line bg-white p-8 shadow-sm">
         <h1 className="text-2xl font-bold">Nueva contraseña</h1>
-        <p className="mt-1 text-sm text-muted">Usa al menos 12 caracteres, con mayúsculas, minúsculas, números y símbolos.</p>
+        <p className="mt-1 text-sm text-muted">El botón se activa cuando la contraseña cumple todos los requisitos y las dos coinciden.</p>
         <NewPasswordForm />
       </div>
     </main>

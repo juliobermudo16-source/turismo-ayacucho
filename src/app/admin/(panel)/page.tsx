@@ -82,6 +82,11 @@ export default async function DashboardPage({ searchParams }: PageProps<'/admin'
         </div>
         <Link href="/admin/estadisticas" className="btn-secondary">Ver y cargar estadísticas</Link>
       </div>
+      {sp.ok === 'contrasena' && (
+        <p role="status" className="mt-4 rounded-md bg-green-50 p-3 text-sm text-green-900">
+          Contraseña guardada. Úsala la próxima vez que inicies sesión.
+        </p>
+      )}
       {sp.denied && (
         <p role="alert" className="mt-4 rounded-md bg-amber-50 p-3 text-sm text-amber-900">
           No tiene el permiso <code>{String(sp.denied)}</code> para acceder a esa sección.
