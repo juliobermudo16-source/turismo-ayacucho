@@ -1,13 +1,10 @@
 import Link from 'next/link'
 import { Icono, type NombreIcono } from '@/components/admin/Icono'
 import { getCurrentUser, can } from '@/lib/auth'
+import { AEROPUERTO_PASAJEROS_2026, MESES_CORTOS as MESES, MESES_LARGOS } from '@/lib/indicadores'
 import { createClient } from '@/lib/supabase/server'
 
 const COLORES = ['bg-brand-500', 'bg-andes-600', 'bg-inca-oro', 'bg-cielo', 'bg-stone-500']
-/** Pasajeros del aeropuerto, enero–abril 2026 (hoja AEROPUERTO de la DIRCETUR). No son turistas. */
-const AEROPUERTO_PASAJEROS_2026 = 135548
-const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'Oct', 'Nov', 'Dic']
-const MESES_LARGOS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Setiembre', 'Octubre', 'Noviembre', 'Diciembre']
 
 type Tarjeta = { etiqueta: string; valor: number | null; extra?: string; icono: NombreIcono; tono: string }
 
