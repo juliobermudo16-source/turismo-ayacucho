@@ -1,25 +1,53 @@
 'use client'
 
-import { useActionState, type ReactNode } from 'react'
+import { createContext, startTransition, use, useActionState, type ReactNode } from 'react'
 import type { FormState } from '@/lib/validation'
 
 type Action = (prev: FormState, formData: FormData) => Promise<FormState>
 
-/** Formulario con Server Action + estado de errores (useActionState). */
-export function AdminForm({ action, children, submitLabel = 'Guardar' }: { action: Action; children: (errors: FormState['errors']) => ReactNode; submitLabel?: string }) {
+const Guardando = createContext(false)
+
+/**
+ * Formulario con Server Action + estado de errores (useActionState).
+ * Con `sinBoton`, el formulario coloca su propio <BotonGuardar /> donde lo necesite.
+ */
+export function AdminForm({
+  action, children, submitLabel = 'Guardar', sinBoton = false,
+}: { action: Action; children: (errors: FormState['errors']) => ReactNode; submitLabel?: string; sinBoton?: boolean }) {
   const [state, formAction, pending] = useActionState(action, {})
   return (
-    <form action={formAction} className="space-y-5">
+    <form
+      action={formAction}
+      // Con JavaScript se envía a mano: React 19 vacía el formulario tras cada acción y,
+      // si había errores de validación, la persona perdería lo que escribió.
+      // Sin JavaScript sigue funcionando con `action`.
+      onSubmit={(e) => {
+        e.preventDefault()
+        const datos = new FormData(e.currentTarget, (e.nativeEvent as SubmitEvent).submitter)
+        startTransition(() => formAction(datos))
+      }}
+      className="space-y-5"
+    >
       {state.message && (
         <p role="alert" className={`rounded-md p-3 text-sm ${state.ok ? 'bg-green-50 text-green-800' : 'bg-red-50 text-red-800'}`}>
           {state.message}
         </p>
       )}
-      {children(state.errors)}
-      <button type="submit" disabled={pending} className="btn-primary">
-        {pending ? 'Guardando…' : submitLabel}
-      </button>
+      <Guardando value={pending}>
+        {children(state.errors)}
+        {!sinBoton && <BotonGuardar>{submitLabel}</BotonGuardar>}
+      </Guardando>
     </form>
+  )
+}
+
+/** Botón de envío que se desactiva mientras el formulario se guarda. */
+export function BotonGuardar({ children = 'Guardar', className = 'btn-primary' }: { children?: ReactNode; className?: string }) {
+  const pending = use(Guardando)
+  return (
+    <button type="submit" disabled={pending} className={className}>
+      {pending ? 'Guardando…' : children}
+    </button>
   )
 }
 
@@ -57,6 +85,8 @@ export function Field({ label, name, defaultValue, errors, type = 'text', requir
       {options ? (
         <select {...common}>
           {!required && <option value="">—</option>}
+          {/* Obligatorio y sin valor: obliga a elegir en lugar de tomar la primera opción */}
+          {required && (defaultValue == null || defaultValue === '') && <option value="" disabled>Selecciona…</option>}
           {Object.entries(options).map(([value, text]) => (
             <option key={value} value={value}>{text}</option>
           ))}

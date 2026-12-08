@@ -2,6 +2,7 @@ import { z } from 'zod'
 import {
   ATTRACTION_STATUSES, CONSERVATION, DIFFICULTIES, EVENT_CATEGORIES, EVENT_STATUSES, PROVIDER_TYPES, isValidRuc,
 } from '@/lib/domain'
+import { PROVINCIAS } from '@/lib/territorio'
 
 const optionalText = (max = 5000) =>
   z.string().trim().max(max).transform((v) => (v === '' ? null : v)).nullable().optional()
@@ -15,6 +16,14 @@ const lat = z.coerce.number().min(-90).max(90)
 const lng = z.coerce.number().min(-180).max(180)
 const optionalCoord = (schema: typeof lat) =>
   z.union([z.literal(''), schema]).transform((v) => (v === '' ? null : v)).nullable().optional()
+
+/** Número opcional: '' se guarda como null (borra el valor). */
+const optionalNumber = (min: number, max: number, int = true) => {
+  const base = z.coerce.number({ message: 'Ingrese un número' }).min(min, `Mínimo ${min}`).max(max, `Máximo ${max}`)
+  return z.union([z.literal(''), int ? base.int('Ingrese un número entero') : base]).transform((v) => (v === '' ? null : v)).nullable().optional()
+}
+
+const NOMBRES_PROVINCIAS = PROVINCIAS.map((p) => p.nombre) as [string, ...string[]]
 
 const optionalUrl = z
   .union([z.literal(''), z.url({ protocol: /^https$/, message: 'Debe ser una URL https' })])
@@ -31,8 +40,17 @@ export const attractionSchema = z.object({
   how_to_get_there: optionalText(),
   address: optionalText(300),
   district: optionalText(100),
+  province: optionalEnum(NOMBRES_PROVINCIAS),
   latitude: lat,
   longitude: lng,
+  altitude_m: optionalNumber(0, 7000),
+  road_km: optionalNumber(0, 2000, false),
+  road_minutes: optionalNumber(0, 3000),
+  best_season: optionalText(200),
+  visit_duration: optionalText(100),
+  cover_credit: optionalText(300),
+  // Casilla: si no se marca, el navegador no la envía
+  featured: z.string().optional().transform((v) => v === 'on'),
   schedule: optionalText(1000),
   prices: optionalText(1000),
   services: optionalText(1000),
@@ -112,5 +130,6 @@ export function dbErrorMessage(error: { code?: string; message: string }): strin
   if (error.code === '23505') return 'Ya existe un registro con ese slug.'
   if (error.code === '42501') return error.message.includes('row-level security') ? 'No tiene permiso para esta operación.' : error.message
   if (error.code === '23514') return error.message
+  if (error.code === 'PGRST116') return 'No se encontró el registro o no tiene permiso para modificarlo.'
   return 'No se pudo guardar: ' + error.message
 }
