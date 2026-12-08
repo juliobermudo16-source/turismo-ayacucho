@@ -27,9 +27,13 @@ export default function AuthCallbackPage() {
       return
     }
 
+    // Sin detección automática: si el cliente canjea el ?code= al iniciarse, el canje de abajo
+    // falla porque el verificador PKCE ya se usó, y la persona ve "enlace no válido" aunque
+    // su sesión sí se abrió. Aquí se canjea una sola vez, de forma explícita.
     const supabase = createBrowserClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+      { auth: { detectSessionInUrl: false } },
     )
     const sesion = code
       ? supabase.auth.exchangeCodeForSession(code)
