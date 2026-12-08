@@ -33,6 +33,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // exceljs se carga con require de Node: su dependencia unzipper tiene un require opcional
+  // de @aws-sdk/client-s3 que no se usa y que el empaquetador no puede resolver
+  serverExternalPackages: ['exceljs'],
   turbopack: {
     rules: {
       '*.css': {
