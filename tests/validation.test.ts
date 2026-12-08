@@ -19,6 +19,21 @@ describe('attractionSchema', () => {
     expect(attractionSchema.safeParse({ ...validAttraction, video_url: 'javascript:alert(1)' }).success).toBe(false)
     expect(attractionSchema.safeParse({ ...validAttraction, video_url: 'https://youtu.be/abcdefghijk' }).success).toBe(true)
   })
+  it('valida provincia, altitud y distancias de acceso', () => {
+    const r = attractionSchema.parse({ ...validAttraction, province: 'Vilcas Huamán', altitude_m: '3490', road_km: '118.5', road_minutes: '' })
+    expect(r.province).toBe('Vilcas Huamán')
+    expect(r.altitude_m).toBe(3490)
+    expect(r.road_km).toBe(118.5)
+    expect(r.road_minutes).toBeNull()
+    expect(attractionSchema.safeParse({ ...validAttraction, province: 'Cusco' }).success).toBe(false)
+    expect(attractionSchema.safeParse({ ...validAttraction, altitude_m: '9000' }).success).toBe(false)
+    expect(attractionSchema.safeParse({ ...validAttraction, altitude_m: '2761.5' }).success).toBe(false)
+    expect(attractionSchema.safeParse({ ...validAttraction, road_minutes: '-5' }).success).toBe(false)
+  })
+  it('la casilla de destacado es verdadera solo si se marca', () => {
+    expect(attractionSchema.parse(validAttraction).featured).toBe(false)
+    expect(attractionSchema.parse({ ...validAttraction, featured: 'on' }).featured).toBe(true)
+  })
 })
 
 describe('providerSchema', () => {

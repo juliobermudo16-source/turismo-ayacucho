@@ -25,6 +25,8 @@ export type Database = {
           difficulty?: string | null; district?: string | null; history?: string | null; how_to_get_there?: string | null
           id?: string; latitude: number; longitude: number; name: string; prices?: string | null; schedule?: string | null
           services?: string | null; slug: string; status?: string; summary?: string | null; video_url?: string | null
+          cover_credit?: string | null; province?: string | null; altitude_m?: number | null; road_km?: number | null
+          road_minutes?: number | null; best_season?: string | null; visit_duration?: string | null; featured?: boolean; gallery?: Json
         }
         Update: Partial<Database['public']['Tables']['attractions']['Insert']>
         Relationships: [Rel & { foreignKeyName: 'attractions_category_id_fkey'; referencedRelation: 'categories' }]

@@ -29,10 +29,15 @@ export async function saveAttraction(id: string | null, _prev: FormState, formDa
 
   const payload = { ...parsed.data, ...(cover.url && { cover_image_url: cover.url }) }
   // RLS + triggers validan permisos (p. ej. publicar requiere attractions.publish)
-  const { error } = id
-    ? await supabase.from('attractions').update(payload).eq('id', id)
-    : await supabase.from('attractions').insert(payload)
+  const { data: guardado, error } = id
+    ? await supabase.from('attractions').update(payload).eq('id', id).select('id').single()
+    : await supabase.from('attractions').insert(payload).select('id').single()
   if (error) return { message: dbErrorMessage(error) }
+
+  // El catálogo muestra un solo atractivo destacado: marcar este quita la marca del anterior.
+  if (parsed.data.featured) {
+    await supabase.from('attractions').update({ featured: false }).eq('featured', true).neq('id', guardado.id)
+  }
 
   revalidatePublic(parsed.data.slug)
   redirect('/admin/atractivos?ok=guardado')

@@ -18,7 +18,7 @@ export async function GET(_req: Request, ctx: RouteContext<'/admin/reportes/[tip
       break
     }
     case 'atractivos': {
-      const { data } = await supabase.from('attractions').select('name, slug, status, district, difficulty, conservation, latitude, longitude, published_at, categories(name)').is('deleted_at', null).order('name')
+      const { data } = await supabase.from('attractions').select('name, slug, status, province, district, difficulty, conservation, latitude, longitude, altitude_m, road_km, road_minutes, featured, published_at, categories(name)').is('deleted_at', null).order('name')
       rows = (data ?? []).map(({ categories, ...r }) => ({ ...r, category: categories?.name }))
       break
     }
