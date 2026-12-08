@@ -2,6 +2,7 @@
 
 import { redirect } from 'next/navigation'
 import { z } from 'zod'
+import { mensajeErrorAcceso } from '@/lib/auth-errores'
 import { createClient } from '@/lib/supabase/server'
 import type { FormState } from '@/lib/validation'
 
@@ -21,8 +22,8 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
 
   const supabase = await createClient()
   const { error } = await supabase.auth.signInWithPassword({ email: parsed.data.email, password: parsed.data.password })
-  // Mensaje genérico: no revelar si el correo existe
-  if (error) return { message: 'Credenciales inválidas o cuenta no confirmada.' }
+  // No revela si el correo existe; sí avisa si Supabase está limitando los intentos
+  if (error) return { message: mensajeErrorAcceso(error) }
 
   // Solo redirecciones internas (evita open redirect)
   const next = parsed.data.next?.startsWith('/admin') ? parsed.data.next : '/admin'
