@@ -44,6 +44,7 @@ export default async function PanelLayout({ children }: LayoutProps<'/admin'>) {
           {NAV.filter((n) => can(user, n.perm)).map((n) => (
             <Link key={n.href} href={n.href} className="rounded-md px-3 py-2 text-sm hover:bg-white/10">{n.label}</Link>
           ))}
+          <Link href="/admin/nueva-contrasena" className="rounded-md px-3 py-2 text-sm text-stone-400 hover:bg-white/10">Cambiar contraseña</Link>
           <form action={signOut}>
             <button className="w-full rounded-md px-3 py-2 text-left text-sm text-stone-400 hover:bg-white/10">Cerrar sesión</button>
           </form>

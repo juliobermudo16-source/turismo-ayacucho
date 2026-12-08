@@ -2,6 +2,7 @@
 
 import { redirect } from 'next/navigation'
 import { mensajeErrorNuevaContrasena } from '@/lib/auth-errores'
+import { errorContrasena } from '@/lib/contrasena'
 import { createClient } from '@/lib/supabase/server'
 
 export type PasswordState = { error?: string }
@@ -10,11 +11,8 @@ export async function setNewPassword(_prev: PasswordState, formData: FormData): 
   const password = String(formData.get('password') ?? '')
   const confirm = String(formData.get('confirm') ?? '')
 
-  if (password.length < 12) return { error: 'La contraseña debe tener al menos 12 caracteres.' }
-  if (!/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/\d/.test(password) || !/[^A-Za-z0-9]/.test(password)) {
-    return { error: 'Incluye mayúsculas, minúsculas, números y al menos un símbolo.' }
-  }
-  if (password !== confirm) return { error: 'Las contraseñas no coinciden.' }
+  const invalida = errorContrasena(password, confirm)
+  if (invalida) return { error: invalida }
 
   const supabase = await createClient()
   const { error } = await supabase.auth.updateUser({ password })
