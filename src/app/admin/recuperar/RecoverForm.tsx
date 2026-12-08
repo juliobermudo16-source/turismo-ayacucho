@@ -9,7 +9,7 @@ export function RecoverForm() {
   if (state.sent) {
     return (
       <p role="status" className="mt-6 rounded-md bg-green-50 p-3 text-sm text-green-900">
-        Si el correo está registrado, recibirás un enlace en unos minutos. Revisa también la carpeta de spam.
+        Si el correo está registrado, recibirás un enlace en unos minutos. Revisa también la carpeta de spam y ábrelo en este mismo navegador.
       </p>
     )
   }
