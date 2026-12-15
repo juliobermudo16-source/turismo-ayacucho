@@ -52,5 +52,3 @@ Base de datos: aplicar `supabase/migrations/*.sql` en orden y luego `supabase/se
 | [CHANGELOG.md](CHANGELOG.md) | Historial de versiones |
 
 > Los prestadores, eventos y estadísticas marcados “(demo)” son ficticios. Los atractivos son lugares reales con coordenadas aproximadas.
-
->soy manu
