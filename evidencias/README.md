@@ -88,8 +88,8 @@ No hay claves ni secretos en las capturas; el correo del titular está pixelado.
 | `13-pruebas/05-build-produccion-2.png` | Compilación de producción con next build (2/2): rutas estáticas con revalidación (ISR) y rutas dinámicas. |
 | `13-pruebas/06-pruebas-e2e-playwright-1.png` | Pruebas E2E con Playwright contra https://juliosis.lat (1/2), en Chrome de escritorio y móvil. |
 | `13-pruebas/07-pruebas-e2e-playwright-2.png` | Pruebas E2E con Playwright (2/2): 60 de 60 aprobadas en 1,5 minutos. |
-| `13-pruebas/08-prueba-carga-k6-1.png` | Prueba de carga con k6 (1/2): escenario de hasta 50 usuarios virtuales y comprobaciones por grupo. |
-| `13-pruebas/09-prueba-carga-k6-2.png` | Prueba de carga con k6 (2/2): 2150 peticiones, p95 = 663 ms y 0,04 % de errores; todos los umbrales se cumplen. |
+| `13-pruebas/08-prueba-carga-k6-1.png` | Prueba de carga con k6 (1/2): ejecución con npm run test:carga el 8/12/2026; escenario de hasta 50 usuarios virtuales y comprobaciones por grupo. |
+| `13-pruebas/09-prueba-carga-k6-2.png` | Prueba de carga con k6 (2/2): 2275 peticiones, p95 = 664 ms, 0 % de errores y 100 % de comprobaciones; todos los umbrales se cumplen. |
 | `13-pruebas/10-auditoria-dependencias.png` | npm audit de dependencias de producción: sin vulnerabilidades altas ni críticas; 5 moderadas en dependencias de exceljs. |
 | `14-diseno-stitch/00-imagen-ia-ayacucho.jpg` | Imagen ilustrativa generada con IA en Stitch (vista de Ayacucho al atardecer); en el portal se rotula «Imagen ilustrativa (IA)». |
 | `14-diseno-stitch/01-portada.jpg` | Portada: pantalla de Stitch frente a la portada implementada (vista móvil). |
